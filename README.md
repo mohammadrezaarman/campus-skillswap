@@ -93,5 +93,3 @@ campus-skillswap/
 ├── docker-compose.yml  # PostgreSQL + Adminer servis tanımları
 └── .env.example        # Ortam değişkenleri şablonu
 ```
-
-deneme
