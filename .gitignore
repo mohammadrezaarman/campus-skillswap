@@ -1,0 +1,17 @@
+# Ortam değişkenleri
+.env
+.env.local
+
+# Node.js / Frontend bağımlılıkları ve build çıktıları
+node_modules/
+dist/
+build/
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Loglar
+*.log
