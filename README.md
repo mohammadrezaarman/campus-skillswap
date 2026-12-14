@@ -1,95 +1,76 @@
 # Campus SkillSwap
 
-CME 3401 Database Management Systems Dönem Projesi.
+Campus SkillSwap is a web platform where Dokuz Eylül University members exchange skills using **time credits instead of money**. A member who teaches Python for 60 minutes earns 60 credits and can spend them on a 60-minute English lesson. The platform supports one-to-one and group sessions, reviews, referral bonuses, cancellations and admin moderation.
 
----
+Term project for **CME 3401 Database Management Systems** (Fall 2026).
 
-## 1. Gereksinimler
+### Status
 
-Projeyi çalıştırmadan önce bilgisayarınızda **Docker Desktop** kurulu ve çalışır durumda olmalıdır:
+| Part | Status |
+| --- | --- |
+| ER model (15 entities, 28 relationships) | Done |
+| Relational schema for PostgreSQL 16 | Done |
+| SQL scripts, indexes, seed data | Done |
+| Docker Compose (PostgreSQL + Adminer) | Done |
+| Backend API (Node.js / Express) | Planned |
+| Frontend (React) | Planned |
 
-* **Docker Desktop:** [docker.com](https://www.docker.com/products/docker-desktop/) *(Komutları çalıştırmadan önce uygulamayı açıp hazır olmasını bekleyin.)*
+### Main contributors
 
----
+| Member | Main work |
+| --- | --- |
+| Burhan Köylü | Project setup, Docker Compose, SQL schema and seed data |
+| Mohammadreza Arman | ER diagram, logical relational schema, Phase II report |
 
-## 2. Kurulum Adımları
+### Tech
 
-### Adım 1: `.env` Dosyasını Oluşturun
-Proje ana klasöründeki `.env.example` şablonundan kendi `.env` dosyanızı oluşturun:
+PostgreSQL 16 · SQL · Docker Compose · draw.io · Git / GitHub
 
-* **Windows (PowerShell):**
-  ```powershell
-  Copy-Item .env.example .env
-  ```
-* **macOS / Linux:**
-  ```bash
-  cp .env.example .env
-  ```
+## Getting started
 
-> **Dikkat:** Dosyanın adının tam olarak `.env` olduğundan (sonunda `.txt` olmadığından) emin olun. Aksi halde Docker ortam değişkenlerini okuyamaz ve hata verir.
+### Requirements
 
-### Adım 2: Veritabanını Ayağa Kaldırın
-Proje ana klasöründeyken şu komutu çalıştırın:
+- **Docker Desktop:** [docker.com](https://www.docker.com/products/docker-desktop/). Open it and wait until it is ready before running the commands.
+
+### 1. Create the `.env` file
+
+Copy the template in the project root:
+
+- **Windows (PowerShell):** `Copy-Item .env.example .env`
+- **macOS / Linux:** `cp .env.example .env`
+
+> Make sure the file name is exactly `.env` (no `.txt` at the end). Otherwise Docker cannot read the environment variables.
+
+### 2. Start the database
 
 ```bash
 docker compose up -d
 ```
 
-İlk çalıştırmada PostgreSQL otomatik olarak `db/init/` klasöründeki `.sql` dosyalarını alfabetik sırayla çalıştırıp başlangıç tablolarını ve örnek verileri oluşturur.
+On the first run, PostgreSQL runs the `.sql` files in `db/init/` in alphabetical order and creates the tables and sample data.
 
----
+### 3. Check the setup
 
-## 3. Doğru Kuruldu mu? (Test Adımları)
+1. Run `docker compose ps`. `skillswap_db` (`healthy`) and `skillswap_adminer` should be `Up`.
+2. Open **[http://localhost:8080](http://localhost:8080)** and log in with the values in your `.env` file (System: `PostgreSQL`, Server: `db`, Database: `campus_skillswap`).
+3. Open the `institutions` table and choose **Select data**. If you see `Dokuz Eylül University`, the setup is complete.
 
-### Test 1: Konteyner Kontrolü
-Terminalde şu komutu çalıştırın:
+### Useful Docker commands
 
-```bash
-docker compose ps
-```
+- Stop the system (data is kept): `docker compose down`
+- Reset the database and re-run the SQL files in `db/init/`: `docker compose down -v` then `docker compose up -d`
+- Follow the database logs: `docker compose logs -f db`
 
-Listede `skillswap_db` (`healthy`) ve `skillswap_adminer` servislerinin `Up` durumunda olduğunu görmelisiniz.
-
-### Test 2: Tarayıcıdan Veritabanına Bağlanma
-1. Tarayıcıda **[http://localhost:8080](http://localhost:8080)** adresine gidin.
-2. `.env` dosyasındaki bilgilerle giriş yapın:
-   * **System:** `PostgreSQL`
-   * **Server:** `db`
-   * **Username:** `skillswap_user`
-   * **Password:** `change_this_password`
-   * **Database:** `campus_skillswap`
-3. Giriş yaptıktan sonra sol menüde `institutions` tablosuna tıklayıp **Select data** dediğinizde `Dokuz Eylül University` kaydını görüyorsanız kurulum eksiksiz tamamlanmıştır.
-
----
-
-## 4. Sık Kullanılan Docker Komutları
-
-* **Sistemi durdurmak için (veriler silinmez):**
-  ```bash
-  docker compose down
-  ```
-* **Veritabanını sıfırlayıp `db/init/` içindeki SQL'leri baştan çalıştırmak için:**
-  ```bash
-  docker compose down -v
-  docker compose up -d
-  ```
-* **Hata ayıklama için veritabanı loglarını izlemek:**
-  ```bash
-  docker compose logs -f db
-  ```
-
----
-
-## 5. Proje Klasör Yapısı
+## Project structure
 
 ```text
 campus-skillswap/
-├── docs/               # Dönem projesi raporları, ER diyagramları, karar notları
+├── docs/               # Reports, ER diagram, schema
 ├── db/
-│   ├── init/           # PostgreSQL ilk açılışta otomatik çalışan SQL script'leri
-│   └── queries/        # Test ve raporlama SQL sorguları
-├── backend/            # Backend API (eklenecek)
-├── frontend/           # Frontend arayüzü (eklenecek)
-├── docker-compose.yml  # PostgreSQL + Adminer servis tanımları
-└── .env.example        # Ortam değişkenleri şablonu
+│   ├── init/           # SQL scripts run on first PostgreSQL start
+│   └── queries/        # Test and report queries
+├── backend/            # Backend API (coming)
+├── frontend/           # Frontend (coming)
+├── docker-compose.yml  # PostgreSQL + Adminer services
+└── .env.example        # Environment variable template
 ```
