@@ -22,6 +22,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 | --- | --- |
 | Burhan Köylü | Project setup, Docker Compose, SQL schema and seed data |
 | Mohammadreza Arman | ER diagram, logical relational schema, Phase II report |
+| Ceyda Eriş | Express backend setup, PostgreSQL connection, REST API endpoints and SQL query logging |
 
 ### Tech
 
