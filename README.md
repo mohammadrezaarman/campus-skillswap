@@ -14,7 +14,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 | Docker Compose (PostgreSQL + Adminer + backend) | Done |
 | SQL query logging (`query_log` table) | Done |
 | Backend API (Node.js / Express) | Implemented and tested in isolation |
-| Frontend (React) | Planned |
+| Frontend (React + Vite) | Implemented |
 
 ### Main contributors
 
@@ -26,7 +26,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 
 ### Tech
 
-Node.js 22 · Express 4 · PostgreSQL 16 · SQL · Docker Compose · draw.io · Git / GitHub
+React 18 · Vite 5 · Node.js 22 · Express 4 · PostgreSQL 16 · SQL · Docker Compose · draw.io · Git / GitHub
 
 ## Getting started
 
@@ -57,6 +57,18 @@ The base URL is `http://127.0.0.1:4000/api`. Public routes include health, rules
 
 SQL goes through [the database wrapper](backend/src/db.js). Even a GET such as `/api/health` writes an audit row to `query_log` when logging succeeds. Starting the API does not initialize or seed the database.
 
+## Frontend (React + Vite)
+
+With the Docker backend running on `http://127.0.0.1:4000`, start the Vite development server in a separate terminal:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+*(In Windows PowerShell with restricted script execution policies, use `npm.cmd install` and `npm.cmd run dev`.)*
+
+Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**. Vite proxies `/api` requests directly to `http://127.0.0.1:4000` with zero CORS configuration required. To build static production assets into `frontend/dist/`, run `npm run build` inside `frontend/`.
+
 ## Isolated backend tests
 
 With PowerShell, a local `postgres:16-alpine` image and a local backend image containing matching dependencies, run the following. Replace the image tag with yours if needed.
@@ -76,7 +88,7 @@ campus-skillswap/
 │   ├── init/           # SQL scripts run on first PostgreSQL start
 │   └── queries/        # Test and report queries
 ├── backend/            # Node.js + Express API (query logging in src/db.js)
-├── frontend/           # Frontend (coming)
+├── frontend/           # React + Vite web client (proxies /api to :4000)
 ├── docker-compose.yml  # PostgreSQL + Adminer + backend
 └── .env.example        # Environment variable template
 ```
