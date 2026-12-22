@@ -1,12 +1,19 @@
 // Database access layer.
 // EVERY SQL statement the application runs goes through runLogged(), which
 // records the SQL text, parameters, timestamp, duration and result in query_log.
+// If that insert fails, preserve the statement and timestamp on stderr.
 
 const { Pool } = require('pg');
 const { AsyncLocalStorage } = require('node:async_hooks');
 const config = require('./config');
 
 const pool = new Pool(config.db);
+// Audit inserts must never wait for a connection held by their own transaction.
+const audit = new Pool({
+  ...config.db, max: 3, allowExitOnIdle: true,
+  connectionTimeoutMillis: 5000, statement_timeout: 5000,
+});
+const { redact } = require('./redact');
 
 // Carries the logged-in user's id through a request so logs can show who ran the query.
 const requestContext = new AsyncLocalStorage();
@@ -24,7 +31,7 @@ function normalizeSql(text) {
 async function writeLog(entry) {
   try {
     // The log insert itself is not logged (that would loop forever).
-    await pool.query(
+    await audit.query(
       `INSERT INTO query_log (user_id, sql_text, params, executed_at, duration_ms, row_count, success, error_message)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
       [
@@ -39,12 +46,26 @@ async function writeLog(entry) {
       ]
     );
   } catch (err) {
-    console.error('Could not write query_log:', err.message);
+    // The statement may already have committed. Do not change its outcome or
+    // replay it. Never forward parameter values or database error details.
+    const store = requestContext.getStore();
+    if (store) store.auditFailed = true;
+    console.error(JSON.stringify({
+      event: 'query_log_write_failed',
+      user_id: entry.userId,
+      sql_text: entry.sql,
+      executed_at: entry.executedAt,
+      duration_ms: entry.durationMs,
+      row_count: entry.rowCount,
+      success: entry.success,
+      sql_error_code: entry.error,
+      audit_error_code: err.code || 'UNKNOWN',
+    }));
   }
 }
 
 // Runs one statement on a pool or a transaction client and logs it.
-async function runLogged(executor, text, params = []) {
+async function runLogged(executor, text, params = [], options) {
   const executedAt = new Date();
   const start = process.hrtime.bigint();
   let result;
@@ -60,26 +81,26 @@ async function runLogged(executor, text, params = []) {
     await writeLog({
       userId: currentUserId(),
       sql: normalizeSql(text),
-      params,
+      params: redact(text, params, options),
       executedAt,
       durationMs: durationMs.toFixed(2),
       rowCount: result ? result.rowCount : null,
       success: !error,
-      error: error ? error.message : null,
+      error: error ? error.code || 'Database error' : null,
     });
   }
 }
 
 // Single statement outside a transaction.
-function query(text, params) {
-  return runLogged(pool, text, params);
+function query(text, params, options) {
+  return runLogged(pool, text, params, options);
 }
 
 // Runs fn inside BEGIN ... COMMIT. fn receives tx.query(text, params).
 // Any thrown error rolls the whole transaction back (atomic credit transfers).
 async function withTransaction(fn) {
   const client = await pool.connect();
-  const tx = { query: (text, params) => runLogged(client, text, params) };
+  const tx = { query: (text, params, options) => runLogged(client, text, params, options) };
   try {
     await tx.query('BEGIN');
     const value = await fn(tx);
@@ -89,7 +110,7 @@ async function withTransaction(fn) {
     try {
       await tx.query('ROLLBACK');
     } catch (rollbackErr) {
-      console.error('Rollback failed:', rollbackErr.message);
+      console.error('Rollback failed:', rollbackErr.code);
     }
     throw err;
   } finally {
@@ -97,4 +118,4 @@ async function withTransaction(fn) {
   }
 }
 
-module.exports = { pool, query, withTransaction, requestContext };
+module.exports = { pool, audit, query, withTransaction, requestContext };
