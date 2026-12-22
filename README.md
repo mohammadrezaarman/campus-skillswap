@@ -13,7 +13,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 | SQL scripts, indexes, seed data | Done |
 | Docker Compose (PostgreSQL + Adminer + backend) | Done |
 | SQL query logging (`query_log` table) | Done |
-| Backend API (Node.js / Express) | In progress: project skeleton, database connection |
+| Backend API (Node.js / Express) | Implemented and tested in isolation |
 | Frontend (React) | Planned |
 
 ### Main contributors
@@ -26,55 +26,46 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 
 ### Tech
 
-PostgreSQL 16 · SQL · Docker Compose · draw.io · Git / GitHub
+Node.js 22 · Express 4 · PostgreSQL 16 · SQL · Docker Compose · draw.io · Git / GitHub
 
 ## Getting started
 
-### Requirements
+Start [Docker Desktop](https://www.docker.com/products/docker-desktop/) and run commands from the repository root.
 
-- **Docker Desktop:** [docker.com](https://www.docker.com/products/docker-desktop/). Open it and wait until it is ready before running the commands.
+### Local configuration
 
-### 1. Create the `.env` file
+For a new checkout, copy [.env.example](.env.example) to `.env` with `Copy-Item .env.example .env` (PowerShell) or `cp .env.example .env` (macOS/Linux). Keep an existing `.env` and its database settings. Never commit secrets.
 
-Copy the template in the project root:
+- Set `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` before first startup. `POSTGRES_PORT` controls the host port.
+- Keep `BIND_HOST=127.0.0.1` in the root `.env` for local-only backend access. This is the default when omitted.
+- Compose defaults to development. Set a private `JWT_SECRET` to keep tokens valid across restarts. Without it, development generates a new key on startup. Production requires a secret. `JWT_EXPIRES_IN` defaults to seven days. Set `CORS_ORIGIN` to the React app's exact origin to restrict development access.
+- The remaining keys configure verification, credits, referrals, group pricing, cancellations, ratings and quotas. See [backend settings and API examples](backend/README.md). Domain-based auto-verification is for demos only.
 
-- **Windows (PowerShell):** `Copy-Item .env.example .env`
-- **macOS / Linux:** `cp .env.example .env`
-
-> Make sure the file name is exactly `.env` (no `.txt` at the end). Otherwise Docker cannot read the environment variables.
-
-### 2. Start the database
+### First startup
 
 ```bash
 docker compose up -d --build
 ```
 
-On the first run, PostgreSQL runs the `.sql` files in `db/init/` in alphabetical order and creates the tables and sample data.
+PostgreSQL runs `db/init/` only on an empty data directory. Preserve existing volumes. If an older database lacks `query_log`, review [the logging schema](db/init/03_query_log.sql) before applying it separately.
 
-### 3. Check the setup
+Use `docker compose ps` to check service status. Adminer is at [localhost:8080](http://localhost:8080) with PostgreSQL server `db`. To update only the backend with an existing healthy database, use `docker compose up -d --build --no-deps backend`. This can download dependencies and briefly interrupt API access.
 
-1. Run `docker compose ps`. `skillswap_db` (`healthy`) and `skillswap_adminer` should be `Up`.
-2. Open **[http://localhost:8080](http://localhost:8080)** and log in with the values in your `.env` file (System: `PostgreSQL`, Server: `db`, Database: `campus_skillswap`).
-3. Open the `institution` table and choose **Select data**. If you see `Dokuz Eylül University`, the database is ready.
-4. Open **[http://localhost:4000/api/health](http://localhost:4000/api/health)**. You should see `"database":"connected"`.
+## Backend API
 
-> **Already started the database before?** `db/init/` scripts only run on an empty database, so `query_log` will be missing. Reset once: `docker compose down -v`, then `docker compose up -d --build`.
+The base URL is `http://127.0.0.1:4000/api`. Public routes include health, rules, institutions, categories and listings. Use `POST /auth/login` and send the returned token as `Authorization: Bearer <token>` for profiles, notifications, requests, sessions, reviews, wallets, referrals and disputes. Moderation and query logs require an admin account.
 
-### Useful Docker commands
+SQL goes through [the database wrapper](backend/src/db.js). Even a GET such as `/api/health` writes an audit row to `query_log` when logging succeeds. Starting the API does not initialize or seed the database.
 
-- Stop the system (data is kept): `docker compose down`
-- Reset the database and re-run the SQL files in `db/init/`: `docker compose down -v` then `docker compose up -d`
-- Follow the database logs: `docker compose logs -f db`
+## Isolated backend tests
 
-## SQL query logging
+With PowerShell, a local `postgres:16-alpine` image and a local backend image containing matching dependencies, run the following. Replace the image tag with yours if needed.
 
-The course requires every SQL query run by the application to be recorded with its execution timestamp. All backend queries go through `query()` or `withTransaction()` in `backend/src/db.js`, which insert one row per statement into the `query_log` table (`db/init/03_query_log.sql`): SQL text, parameters, execution time, duration, row count and success or error. New routes only need to use these two functions to be logged automatically.
-
-Check it in Adminer after opening `/api/health` or `/api/categories`:
-
-```sql
-SELECT * FROM query_log ORDER BY log_id DESC;
+```powershell
+./backend/tests/run.ps1 -Image campus-skillswap-backend:latest
 ```
+
+The runner mounts current source and tests read-only, runs SQL checks and Node tests against temporary PostgreSQL storage in RAM, and stops its own test database. It never pulls images. Add `-Trigger on_first_completed_session` to test the alternate referral policy.
 
 ## Project structure
 
@@ -86,6 +77,6 @@ campus-skillswap/
 │   └── queries/        # Test and report queries
 ├── backend/            # Node.js + Express API (query logging in src/db.js)
 ├── frontend/           # Frontend (coming)
-├── docker-compose.yml  # PostgreSQL + Adminer services
+├── docker-compose.yml  # PostgreSQL + Adminer + backend
 └── .env.example        # Environment variable template
 ```
