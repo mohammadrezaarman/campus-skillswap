@@ -7,7 +7,7 @@
         <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;" value="Campus SkillSwap — Conceptual ER Diagram" vertex="1">
           <mxGeometry height="40" width="1780" x="40" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;strokeColor=none;fillColor=none;" value="CME 3401 · Phase II · Approved entity structure · 15 entities / 28 relationships" vertex="1">
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;strokeColor=none;fillColor=none;" value="CME 3401 · Phase III · 15 business entities / 28 relationships" vertex="1">
           <mxGeometry height="26" width="1780" x="40" y="60" as="geometry" />
         </mxCell>
         <mxCell id="Institution" parent="1" style="swimlane;html=1;horizontal=1;startSize=34;collapsible=0;rounded=0;fillColor=#DCEAF4;swimlaneFillColor=#F3F8FC;strokeColor=#365E7A;fontColor=#203647;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.4;" value="Institution" vertex="1">
@@ -347,7 +347,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e11" edge="1" parent="1" source="LearningRequest" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=13;endSize=13;strokeColor=#365E7A;strokeWidth=1.5;fontColor=#365E7A;fontSize=13;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;jumpStyle=arc;jumpSize=7;exitX=0.50000;exitY=1.00000;exitPerimeter=0;entryX=0.00000;entryY=0.37313;entryPerimeter=0;" target="SessionParticipant" value="leads to">
+        <mxCell id="e11" edge="1" parent="1" source="LearningRequest" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=13;endSize=13;strokeColor=#365E7A;strokeWidth=1.5;fontColor=#365E7A;fontSize=13;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;jumpStyle=arc;jumpSize=7;exitX=0.50000;exitY=1.00000;exitPerimeter=0;entryX=0.00000;entryY=0.37313;entryPerimeter=0;" target="SessionParticipant" value="leads to">
           <mxGeometry relative="1" x="-0.24" as="geometry">
             <Array as="points">
               <mxPoint x="170" y="1250" />
@@ -469,7 +469,7 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;strokeColor=#CBD5E1;fillColor=#F7F9FB;spacingLeft=12;" value="&lt;b&gt;Notation&lt;/b&gt; &amp;nbsp; [K] = key attribute (underlined) &amp;nbsp; | &amp;nbsp; Crow&#39;s foot: 1 = exactly one; 0..1 = optional one; 0..N = optional many; 1..N = one or more.&lt;br&gt;Blue: membership and lessons &amp;nbsp; | &amp;nbsp; Green: credits and cancellation &amp;nbsp; | &amp;nbsp; Brown: administration.&lt;br&gt;Conceptual design: foreign keys and SQL data types are introduced in the relational schema." vertex="1">
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;strokeColor=#CBD5E1;fillColor=#F7F9FB;spacingLeft=12;" value="&lt;b&gt;Notation&lt;/b&gt; &amp;nbsp; [K] = key attribute (underlined) &amp;nbsp; | &amp;nbsp; Crow's foot: 1 = exactly one; 0..1 = optional one; 0..N = optional many; 1..N = one or more.&lt;br&gt;Blue: membership and lessons &amp;nbsp; | &amp;nbsp; Green: credits and cancellation &amp;nbsp; | &amp;nbsp; Brown: administration.&lt;br&gt;This diagram shows the 15 business entities. The logical schema includes SQL data types, key constraints and the audit log table." vertex="1">
           <mxGeometry height="82" width="1780" x="40" y="1650" as="geometry" />
         </mxCell>
       </root>

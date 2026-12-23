@@ -1,13 +1,13 @@
 <mxfile host="app.diagrams.net">
-  <diagram name="Page-1" id="5xDOqt9VMNTxDwLffR60">
-    <mxGraphModel dx="4455" dy="2053" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2260" pageHeight="2080" math="0" shadow="0" adaptiveColors="auto">
+  <diagram name="Logical Schema" id="5xDOqt9VMNTxDwLffR60">
+    <mxGraphModel dx="4455" dy="2053" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2260" pageHeight="2120" math="0" shadow="0" adaptiveColors="auto">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;" value="Campus SkillSwap — Logical Relational Schema" vertex="1">
           <mxGeometry height="40" width="2150" x="40" y="15" as="geometry" />
         </mxCell>
-        <mxCell id="sub" parent="1" style="text;html=1;align=left;fontSize=17;" value="CME 3401 · Phase II · Section 3 · PostgreSQL · 15 tables / 28 foreign-key relationships" vertex="1">
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;fontSize=17;" value="CME 3401 · Phase III · PostgreSQL 16 · 16 tables · 29 foreign keys" vertex="1">
           <mxGeometry height="30" width="2150" x="40" y="60" as="geometry" />
         </mxCell>
         <mxCell id="Institution" parent="1" style="swimlane;html=1;horizontal=1;startSize=38;collapsible=0;rounded=0;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;fillColor=#DCEAF4;swimlaneFillColor=light-dark(#FFFFFF,#20252A);strokeColor=#365E7A;fontSize=19;fontStyle=1;strokeWidth=1.5;" value="Institution" vertex="1">
@@ -31,7 +31,7 @@
         <mxCell id="Affiliation_user_id" parent="Affiliation" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
-        <mxCell id="Affiliation_institution_id" parent="Affiliation" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;institution_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="Affiliation_institution_id" parent="Affiliation" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK*&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;institution_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="98" as="geometry" />
         </mxCell>
         <mxCell id="Affiliation_membership_type" parent="Affiliation" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;membership_type&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;VARCHAR(30)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -52,7 +52,7 @@
         <mxCell id="Referral_inviter_user_id" parent="Referral" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;inviter_user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
-        <mxCell id="Referral_invitee_user_id" parent="Referral" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;FK, UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;invitee_user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="Referral_invitee_user_id" parent="Referral" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;FK/UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;invitee_user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="98" as="geometry" />
         </mxCell>
         <mxCell id="Referral_referral_status" parent="Referral" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;referral_status&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -70,7 +70,7 @@
         <mxCell id="CreditAccount_credit_account_id" parent="CreditAccount" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;width:210px;font-weight:bold;text-decoration:underline;&quot;&gt;credit_account_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="38" as="geometry" />
         </mxCell>
-        <mxCell id="CreditAccount_user_id" parent="CreditAccount" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;FK, UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="CreditAccount_user_id" parent="CreditAccount" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;FK/UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
         <mxCell id="CreditAccount_balance" parent="CreditAccount" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#38715A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;balance&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -82,7 +82,7 @@
         <mxCell id="SkillCategory_category_id" parent="SkillCategory" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;width:210px;font-weight:bold;text-decoration:underline;&quot;&gt;category_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="38" as="geometry" />
         </mxCell>
-        <mxCell id="SkillCategory_parent_category_id" parent="SkillCategory" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;parent_category_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="SkillCategory_parent_category_id" parent="SkillCategory" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK*&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;parent_category_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
         <mxCell id="SkillCategory_name" parent="SkillCategory" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;name&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -108,7 +108,7 @@
         <mxCell id="TeachingListing_instructor_user_id" parent="TeachingListing" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;instructor_user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
-        <mxCell id="TeachingListing_category_id" parent="TeachingListing" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;category_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="TeachingListing_category_id" parent="TeachingListing" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK*&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;category_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="98" as="geometry" />
         </mxCell>
         <mxCell id="TeachingListing_title" parent="TeachingListing" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;title&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;VARCHAR(200)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -309,7 +309,7 @@
         <mxCell id="Review_review_id" parent="Review" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;width:210px;font-weight:bold;text-decoration:underline;&quot;&gt;review_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="38" as="geometry" />
         </mxCell>
-        <mxCell id="Review_participant_id" parent="Review" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK, UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;participant_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="Review_participant_id" parent="Review" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK/UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;participant_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="68" as="geometry" />
         </mxCell>
         <mxCell id="Review_rating" parent="Review" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;rating&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;SMALLINT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -333,7 +333,7 @@
         <mxCell id="SessionParticipant_learner_user_id" parent="SessionParticipant" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;learner_user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="98" as="geometry" />
         </mxCell>
-        <mxCell id="SessionParticipant_request_id" parent="SessionParticipant" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;request_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+        <mxCell id="SessionParticipant_request_id" parent="SessionParticipant" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK/UQ&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;request_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="128" as="geometry" />
         </mxCell>
         <mxCell id="SessionParticipant_participation_status" parent="SessionParticipant" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;participation_status&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
@@ -372,6 +372,36 @@
         <mxCell id="AdminAction_action_at" parent="AdminAction" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#86634B;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;action_at&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;TIMESTAMPTZ&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
           <mxGeometry height="30" width="420" y="248" as="geometry" />
         </mxCell>
+        <mxCell id="QueryLog" parent="1" style="swimlane;html=1;horizontal=1;startSize=38;collapsible=0;rounded=0;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;fillColor=#E9E5F5;swimlaneFillColor=light-dark(#FFFFFF,#20252A);strokeColor=#64538A;fontSize=19;fontStyle=1;strokeWidth=1.5;" value="QueryLog" vertex="1">
+          <mxGeometry height="308" width="420" x="1200" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_log_id" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;width:210px;font-weight:bold;text-decoration:underline;&quot;&gt;log_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_user_id" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;FK†&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;user_id&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_sql_text" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;sql_text&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;TEXT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_params" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;params&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;TEXT · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_executed_at" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;executed_at&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;TIMESTAMPTZ&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_duration_ms" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;duration_ms&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;NUMERIC(10,2) · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_row_count" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;row_count&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;INTEGER · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_success" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;success&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;BOOLEAN&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="QueryLog_error_message" parent="QueryLog" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;spacingRight=6;strokeColor=none;fillColor=none;fontSize=15;whiteSpace=wrap;" value="&lt;table style=&quot;width:100%;font-size:15px;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:65px;color:#365E7A;font-weight:bold&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;td style=&quot;width:210px;&quot;&gt;error_message&lt;/td&gt;&lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;TEXT · NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="420" y="278" as="geometry" />
+        </mxCell>
         <mxCell id="e1" edge="1" parent="1" source="Affiliation_institution_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;" target="Institution_institution_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -380,17 +410,20 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e2" edge="1" parent="1" source="Affiliation_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;" target="UserAccount_user_id">
+        <mxCell id="e2" edge="1" parent="1" source="Affiliation_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.1;" target="UserAccount_user_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1120" y="203" />
-              <mxPoint x="1120" y="563" />
+              <mxPoint x="1120" y="551" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" edge="1" parent="1" source="TeachingListing_instructor_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="UserAccount_full_name">
+        <mxCell id="e3" edge="1" parent="1" source="TeachingListing_instructor_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=1;exitY=0.5;entryX=0;entryY=0.26;" target="UserAccount_user_id">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points" />
+            <Array as="points">
+              <mxPoint x="1164" y="593" />
+              <mxPoint x="1164" y="556" />
+            </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e4" edge="1" parent="1" source="TeachingListing_category_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;" target="SkillCategory_category_id">
@@ -401,12 +434,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" edge="1" parent="1" source="LearningRequest_learner_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="UserAccount_password_hash">
+        <mxCell id="e6" edge="1" parent="1" source="LearningRequest_learner_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=1;exitY=0.5;entryX=0;entryY=0.42;" target="UserAccount_user_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="250" y="1084" />
-              <mxPoint x="1120" y="1084" />
-              <mxPoint x="1120" y="638" />
+              <mxPoint x="555" y="1253" />
+              <mxPoint x="555" y="1067" />
+              <mxPoint x="1144" y="1067" />
+              <mxPoint x="1144" y="561" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -418,15 +452,15 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" edge="1" parent="1" source="TeachingSession_session_status" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="TeachingListing_listing_id">
+        <mxCell id="e8" edge="1" parent="1" source="TeachingSession_listing_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitDx=0;exitDy=0;exitX=1;exitY=0.5;entryX=1;entryY=0.34;" target="TeachingListing_listing_id">
           <mxGeometry relative="1" x="0.1379" as="geometry">
             <Array as="points">
-              <mxPoint x="1097.6" y="1373" />
-              <mxPoint x="1097.6" y="563" />
+              <mxPoint x="1058" y="1253" />
+              <mxPoint x="1058" y="558" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="SessionParticipant_session_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERoneToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="TeachingSession_session_id" value=" ">
+        <mxCell id="e9" edge="1" parent="1" source="SessionParticipant_session_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="TeachingSession_session_id" value=" ">
           <mxGeometry relative="1" x="0.0217" as="geometry">
             <Array as="points">
               <mxPoint x="1074.7" y="1713" />
@@ -434,16 +468,15 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="SessionParticipant_learner_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="UserAccount_system_role">
+        <mxCell id="e10" edge="1" parent="1" source="SessionParticipant_learner_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="0.1493" as="geometry">
             <Array as="points">
-              <mxPoint x="1152.5" y="1743" />
-              <mxPoint x="1152.5" y="749.3" />
+              <mxPoint x="1156" y="1743" />
+              <mxPoint x="1156" y="566" />
             </Array>
-            <mxPoint x="1180.5" y="749.33" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e11" edge="1" parent="1" source="SessionParticipant_request_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;" target="LearningRequest_request_id">
+        <mxCell id="e11" edge="1" parent="1" source="SessionParticipant_request_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#365E7A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;" target="LearningRequest_request_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="529" y="1773" />
@@ -459,11 +492,11 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e13" edge="1" parent="1" source="CreditAccount_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="UserAccount_user_id">
+        <mxCell id="e13" edge="1" parent="1" source="CreditAccount_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=1;entryY=0.07;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="-0.0218" as="geometry">
             <Array as="points">
               <mxPoint x="1726" y="203" />
-              <mxPoint x="1726" y="560.3" />
+              <mxPoint x="1726" y="550" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -483,34 +516,30 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;">
+        <mxCell id="e16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=1;entryY=0.18;" source="CreditTransaction_session_id" target="TeachingSession_session_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1700" y="630" />
-              <mxPoint x="1700" y="990" />
-              <mxPoint x="1134" y="990" />
-              <mxPoint x="1134" y="1193" />
+              <mxPoint x="1700" y="653" />
+              <mxPoint x="1700" y="1020" />
+              <mxPoint x="1134" y="1020" />
+              <mxPoint x="1134" y="1228" />
             </Array>
-            <mxPoint x="1780" y="630" as="sourcePoint" />
-            <mxPoint x="1040.0000000000005" y="1193" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e17" edge="1" parent="1" source="Referral_inviter_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="UserAccount_user_id">
+        <mxCell id="e17" edge="1" parent="1" source="Referral_inviter_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=1;entryY=0.19;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="-0.0315" as="geometry">
             <Array as="points">
               <mxPoint x="1687" y="203" />
-              <mxPoint x="1687" y="577" />
+              <mxPoint x="1687" y="553.7" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e18" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryX=1;entryY=0.1;entryDx=0;entryDy=0;entryPerimeter=0;" target="UserAccount">
+        <mxCell id="e18" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=1;entryY=0.31;" target="UserAccount_user_id" source="Referral_invitee_user_id">
           <mxGeometry relative="1" x="0.0024" as="geometry">
             <Array as="points">
-              <mxPoint x="1670.1" y="224" />
-              <mxPoint x="1670.1" y="540.8" />
+              <mxPoint x="1667" y="233" />
+              <mxPoint x="1667" y="557.3" />
             </Array>
-            <mxPoint x="1620" y="224" as="sourcePoint" />
-            <mxPoint x="1624.31" y="541" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e19" edge="1" parent="1" source="CreditTransaction_referral_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="Referral_referral_id">
@@ -521,21 +550,20 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e20" edge="1" parent="1" source="Cancellation_session_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="TeachingSession_scheduled_at">
+        <mxCell id="e20" edge="1" parent="1" source="Cancellation_session_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=0;exitY=0.5;entryX=1;entryY=0.52;" target="TeachingSession_session_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1120" y="1253" />
-              <mxPoint x="1120" y="1313" />
+              <mxPoint x="1091" y="1253" />
+              <mxPoint x="1091" y="1234" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e21" edge="1" parent="1" source="Cancellation_cancelled_by_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="UserAccount_email">
+        <mxCell id="e21" edge="1" parent="1" source="Cancellation_cancelled_by_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=1;exitY=0.5;entryX=1;entryY=0.43;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="0.0936" as="geometry">
             <Array as="points">
-              <mxPoint x="1658.2" y="1283" />
-              <mxPoint x="1658.2" y="637" />
+              <mxPoint x="1658" y="1283" />
+              <mxPoint x="1658" y="560.9" />
             </Array>
-            <mxPoint x="1635" y="637" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e22" edge="1" parent="1" source="CreditTransaction_cancellation_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#38715A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="Cancellation_cancellation_id">
@@ -546,13 +574,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e23" edge="1" parent="1" source="Dispute_opened_by_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;">
+        <mxCell id="e23" edge="1" parent="1" source="Dispute_opened_by_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=1;entryY=0.55;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="-0.0489" as="geometry">
             <Array as="points">
               <mxPoint x="1700" y="1253" />
-              <mxPoint x="1700" y="604" />
+              <mxPoint x="1700" y="564.5" />
             </Array>
-            <mxPoint x="1621" y="604" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e24" edge="1" parent="1" source="Dispute_transaction_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="CreditTransaction_transaction_id">
@@ -563,28 +590,29 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e25" edge="1" parent="1" source="AdminAction_admin_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="UserAccount_verification_status">
+        <mxCell id="e25" edge="1" parent="1" source="AdminAction_admin_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=0;exitY=0.5;entryX=1;entryY=0.67;" target="UserAccount_user_id">
           <mxGeometry relative="1" x="-0.0901" as="geometry">
             <Array as="points">
-              <mxPoint x="1707" y="1713" />
-              <mxPoint x="1707" y="691" />
+              <mxPoint x="1708" y="1713" />
+              <mxPoint x="1708" y="568.1" />
             </Array>
-            <mxPoint x="1625" y="694" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e26" edge="1" parent="1" source="AdminAction_target_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;libavoidRouting=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="UserAccount_system_role">
+        <mxCell id="e26" edge="1" parent="1" source="AdminAction_target_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=0;exitY=0.5;entryX=1;entryY=0.81;" target="UserAccount_user_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1693" y="1743" />
-              <mxPoint x="1693" y="743" />
+              <mxPoint x="1720" y="1743" />
+              <mxPoint x="1720" y="572.3" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e27" edge="1" parent="1" source="AdminAction_target_listing_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="TeachingListing_description">
+        <mxCell id="e27" edge="1" parent="1" source="AdminAction_target_listing_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#86634B;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;entryDx=0;entryDy=0;exitX=0;exitY=0.5;entryX=1;entryY=0.67;" target="TeachingListing_listing_id">
           <mxGeometry relative="1" x="0.07" as="geometry">
             <Array as="points">
-              <mxPoint x="1110.5" y="1773" />
-              <mxPoint x="1110.5" y="690.5" />
+              <mxPoint x="1746" y="1773" />
+              <mxPoint x="1746" y="1543" />
+              <mxPoint x="1068" y="1543" />
+              <mxPoint x="1068" y="568" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -596,8 +624,16 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;strokeColor=none;fillColor=none;" value="&lt;b&gt;PK&lt;/b&gt; Primary Key &amp;nbsp; | &amp;nbsp; &lt;b&gt;FK&lt;/b&gt; Foreign Key &amp;nbsp; | &amp;nbsp; &lt;b&gt;UQ&lt;/b&gt; Unique &amp;nbsp; | &amp;nbsp; &lt;b&gt;NULL&lt;/b&gt; Optional; all other columns NOT NULL.&lt;br&gt;Connectors link FK rows to referenced PK rows. Blue: membership &amp; learning · Green: credits &amp; cancellation · Brown: moderation.&lt;br&gt;Data types and nullability are proposed for PostgreSQL; cross-row business rules and policy details are documented separately." vertex="1">
-          <mxGeometry height="90" width="2150" x="40" y="1940" as="geometry" />
+        <mxCell id="e29" edge="1" parent="1" source="QueryLog_user_id" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#64538A;strokeWidth=1.7;jumpStyle=arc;jumpSize=9;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=0;entryY=0.86;" target="UserAccount_user_id">
+          <mxGeometry relative="1" x="-0.0489" as="geometry">
+            <Array as="points">
+              <mxPoint x="1181" y="1713" />
+              <mxPoint x="1181" y="573.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;strokeColor=none;fillColor=none;" value="&lt;b&gt;PK&lt;/b&gt; Primary key &amp;nbsp; | &amp;nbsp; &lt;b&gt;FK&lt;/b&gt; Foreign key &amp;nbsp; | &amp;nbsp; &lt;b&gt;UQ&lt;/b&gt; Unique &amp;nbsp; | &amp;nbsp; &lt;b&gt;NULL&lt;/b&gt; Optional; all other columns are NOT NULL.&lt;br&gt;&lt;b&gt;FK*&lt;/b&gt; ON UPDATE CASCADE &amp;nbsp; | &amp;nbsp; &lt;b&gt;FK†&lt;/b&gt; ON DELETE SET NULL &amp;nbsp; | &amp;nbsp; Unmarked actions use NO ACTION.&lt;br&gt;&lt;b&gt;SessionParticipant&lt;/b&gt; also has a composite UNIQUE constraint on (session_id, learner_user_id).&lt;br&gt;Blue: membership and lessons · Green: credits and cancellations · Brown: moderation · Purple: SQL logging." vertex="1">
+          <mxGeometry height="90" width="2150" x="40" y="1985" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
