@@ -1,7 +1,7 @@
 -- ============================================================================
--- Campus SkillSwap | CME 3401 | Comprehensive Seed Data
+-- Campus SkillSwap | CME 3401 | Demonstration Seed Data
 -- Single atomic transaction populating all 15 domain tables in strict FK order.
--- 100% mathematically reconciled credit balances against credit_transaction.
+-- Wallet balances are derived from credit_transaction before commit.
 -- ============================================================================
 
 BEGIN;
@@ -15,30 +15,32 @@ VALUES
     (2, 'Ege University', 'university');
 
 -- ============================================================================
--- 2. user_account (12 rows: admin, students, academic_staff, administrative_staff,
+-- 2. user_account (13 rows: admin, students, academic_staff, administrative_staff,
 --    pending verification user, suspended user, multi-affiliation academic)
---    All password_hash values are realistic 60-char bcrypt ($2b$10$) hashes.
+--    Seeded accounts use reserved addresses and cannot sign in until activated.
 -- ============================================================================
 INSERT INTO user_account (
     user_id, full_name, email, password_hash,
     verification_status, account_status, system_role, bio, created_at
 )
 VALUES
-    (1,  'Selim Kaya',            'admin@deu.edu.tr',               '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'verified', 'active',    'admin',  'Campus SkillSwap platform administrator at DEU Rectorate IT.',                         CURRENT_TIMESTAMP - INTERVAL '30 days'),
-    (2,  'Ayşe Yılmaz',           'ayse.yilmaz@ogr.deu.edu.tr',     '$2b$10$K8pR4vMPjdlhy3ANSApNzfJkABhdgm8q03meHybe79MKAeM28miXz', 'verified', 'active',    'member', 'Senior Computer Engineering student teaching Python and PostgreSQL; learning English.', CURRENT_TIMESTAMP - INTERVAL '25 days'),
-    (3,  'Mehmet Demir',          'mehmet.demir@ogr.deu.edu.tr',    '$2b$10$L7qS5wNQkemiz4BOTBqOagKlBCiehn9r14nfIzcf80NLBfN39njYa', 'verified', 'active',    'member', 'Mechanical Engineering student learning Python scripting for simulation labs.',         CURRENT_TIMESTAMP - INTERVAL '25 days'),
-    (4,  'Dr. Elif Karahan',      'elif.karahan@deu.edu.tr',        '$2b$10$M6rT6xORlfnja5CPUCrPbhLmCDjfio0s25ogJadg91OMCgO40okZb', 'verified', 'active',    'member', 'Lecturer in Foreign Languages at DEU and visiting researcher at Ege University.',      CURRENT_TIMESTAMP - INTERVAL '25 days'),
-    (5,  'Caner Özkan',           'caner.ozkan@deu.edu.tr',         '$2b$10$P5sU7yPSmgokb6DQVDsQciMnDEkgjp1t36phKbeh02PNDhP51plAc', 'verified', 'active',    'member', 'DEU Library administrative specialist; amateur acoustic guitarist for 8 years.',       CURRENT_TIMESTAMP - INTERVAL '25 days'),
-    (6,  'Zeynep Aydın',          'zeynep.aydin@ogr.deu.edu.tr',    '$2b$10$Q4tV8zQTnhplc7ERWEtRdjNoEFlhkq2u47qiLcfi13QOEiQ62qmBd', 'verified', 'active',    'member', 'Fine Arts & Design student focusing on UI/UX systems and interactive Figma flows.',    CURRENT_TIMESTAMP - INTERVAL '20 days'),
-    (7,  'Burak Şahin',           'burak.sahin@ogr.deu.edu.tr',     '$2b$10$R3uW9ARUoiqmd8FSXFuSekOpFGmilr3v58rjMdgj24RPFjR73rnCe', 'verified', 'active',    'member', 'Industrial Engineering junior interested in data analytics and English speaking.',     CURRENT_TIMESTAMP - INTERVAL '17 days'),
-    (8,  'Deniz Arslan',          'deniz.arslan@ogrenci.ege.edu.tr','$2b$10$S2vX0BSVpjrne9GTYGvTflPqGHnjms4w69skNehk35SQGkS84soDf', 'verified', 'active',    'member', 'Ege University Computer Engineering student specializing in web development.',         CURRENT_TIMESTAMP - INTERVAL '22 days'),
-    (9,  'Prof. Dr. Hakan Çelik', 'hakan.celik@deu.edu.tr',         '$2b$10$T1wY1CTWqksOf0HUZHwUgmQrHIoknt5x70tlOfil46TRHlT95tpEg', 'verified', 'active',    'member', 'Professor of Econometrics exploring PostgreSQL query tuning for research datasets.',   CURRENT_TIMESTAMP - INTERVAL '22 days'),
-    (10, 'Selin Yıldız',          'selin.yildiz@ogr.deu.edu.tr',    '$2b$10$U0xZ2DUXrlpPg1IVAIxVhnRsIJplou6y81umPgjm57USImU06uqFh', 'verified', 'active',    'member', 'Architecture sophomore learning acoustic guitar and introductory programming.',         CURRENT_TIMESTAMP - INTERVAL '22 days'),
-    (11, 'Emre Koç',              'emre.koc@ogr.deu.edu.tr',        '$2b$10$V9yA3EVYsmqQh2JWBJyWioStJKqmpv7z92vnQhkn68VTJnV17vrGi', 'pending',  'active',    'member', NULL,                                                                                   CURRENT_TIMESTAMP - INTERVAL '2 days'),
-    (12, 'Tolga Vural',           'tolga.vural@ogr.deu.edu.tr',     '$2b$10$W8zB4FWZtnrRi3KXCKzXjpTuKLrnqw8A03woRilo79WUKoW28wsHj', 'verified', 'suspended', 'member', 'Undergraduate student account suspended due to academic integrity policy breach.',     CURRENT_TIMESTAMP - INTERVAL '22 days');
+    (1,  'Selim Kaya',            'admin@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'admin',  'Campus SkillSwap platform administrator at DEU Rectorate IT.',                         CURRENT_TIMESTAMP - INTERVAL '30 days'),
+    (2,  'Ayşe Yılmaz',           'ayse@campus-skillswap.test',     '!demo-login-disabled', 'verified', 'active',    'member', 'Senior Computer Engineering student teaching Python and PostgreSQL; learning English.', CURRENT_TIMESTAMP - INTERVAL '25 days'),
+    (3,  'Mehmet Demir',          'mehmet@campus-skillswap.test',   '!demo-login-disabled', 'verified', 'active',    'member', 'Mechanical Engineering student learning Python scripting for simulation labs.',         CURRENT_TIMESTAMP - INTERVAL '25 days'),
+    (4,  'Dr. Elif Karahan',      'elif@campus-skillswap.test',     '!demo-login-disabled', 'verified', 'active',    'member', 'Lecturer in Foreign Languages at DEU and visiting researcher at Ege University.',      CURRENT_TIMESTAMP - INTERVAL '25 days'),
+    (5,  'Caner Özkan',           'caner@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'member', 'DEU Library administrative specialist; amateur acoustic guitarist for 8 years.',       CURRENT_TIMESTAMP - INTERVAL '25 days'),
+    (6,  'Zeynep Aydın',          'zeynep@campus-skillswap.test',   '!demo-login-disabled', 'verified', 'active',    'member', 'Fine Arts & Design student focusing on UI/UX systems and interactive Figma flows.',    CURRENT_TIMESTAMP - INTERVAL '20 days'),
+    (7,  'Burak Şahin',           'burak@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'member', 'Industrial Engineering junior interested in data analytics and English speaking.',     CURRENT_TIMESTAMP - INTERVAL '17 days'),
+    (8,  'Deniz Arslan',          'deniz@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'member', 'Ege University Computer Engineering student specializing in web development.',         CURRENT_TIMESTAMP - INTERVAL '22 days'),
+    (9,  'Prof. Dr. Hakan Çelik', 'hakan@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'member', 'Professor of Econometrics exploring PostgreSQL query tuning for research datasets.',   CURRENT_TIMESTAMP - INTERVAL '22 days'),
+    (10, 'Selin Yıldız',          'selin@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'active',    'member', 'Architecture sophomore learning acoustic guitar and introductory programming.',         CURRENT_TIMESTAMP - INTERVAL '22 days'),
+    (11, 'Emre Koç',              'emre@campus-skillswap.test',     '!demo-login-disabled', 'pending',  'active',    'member', NULL,                                                                                   CURRENT_TIMESTAMP - INTERVAL '2 days'),
+    (12, 'Tolga Vural',           'tolga@campus-skillswap.test',    '!demo-login-disabled', 'verified', 'suspended', 'member', 'Demo account used to illustrate a previous moderation action.',     CURRENT_TIMESTAMP - INTERVAL '22 days'),
+    (13, 'Ekin Arı',             'ekin@campus-skillswap.test',     '!demo-login-disabled', 'verified', 'active', 'member',
+        'New member exploring lessons.', CURRENT_TIMESTAMP - INTERVAL '1 day');
 
 -- ============================================================================
--- 3. affiliation (13 rows: includes multi-affiliation for user 4 across DEU & Ege,
+-- 3. affiliation (14 rows: includes multi-affiliation for user 4 across DEU & Ege,
 --    and pending affiliation with verified_at = NULL for user 11)
 -- ============================================================================
 INSERT INTO affiliation (
@@ -58,26 +60,14 @@ VALUES
     (10, 9,  1, 'academic_staff',       CURRENT_TIMESTAMP - INTERVAL '22 days', 'verified'),
     (11, 10, 1, 'student',              CURRENT_TIMESTAMP - INTERVAL '22 days', 'verified'),
     (12, 11, 1, 'student',              NULL,                                   'pending'),
-    (13, 12, 1, 'student',              CURRENT_TIMESTAMP - INTERVAL '22 days', 'verified');
+    (13, 12, 1, 'student',              CURRENT_TIMESTAMP - INTERVAL '22 days', 'verified'),
+    (14, 13, 1, 'student',              CURRENT_TIMESTAMP - INTERVAL '1 day',   'verified');
 
 -- ============================================================================
--- 4. credit_account (12 rows: exactly 1 per user_account, 100% reconciled with
---    credit_transaction incoming - outgoing totals, all balances >= 0)
+-- 4. credit_account (one wallet per user; funded by the ledger below)
 -- ============================================================================
 INSERT INTO credit_account (credit_account_id, user_id, balance)
-VALUES
-    (1,  1,  0),    -- Admin: 0 in - 0 out = 0
-    (2,  2,  225),  -- Ayşe: (120 + 30 + 60 + 90) - (45 + 30) = 300 - 75 = 225
-    (3,  3,  40),   -- Mehmet: 120 - (60 + 20) = 40
-    (4,  4,  275),  -- Dr. Elif: (120 + 45 + 45 + 45 + 20) - 0 = 275
-    (5,  5,  105),  -- Caner: (120 + 30) - 45 = 105
-    (6,  6,  195),  -- Zeynep: (120 + 30 + 60 + 30) - 45 = 240 - 45 = 195
-    (7,  7,  90),   -- Burak: 120 - 30 = 90
-    (8,  8,  60),   -- Deniz: 120 - 60 = 60
-    (9,  9,  30),   -- Prof. Hakan: 120 - 90 = 30
-    (10, 10, 90),   -- Selin: 120 - 30 = 90
-    (11, 11, 0),    -- Emre (pending): 0 in - 0 out = 0
-    (12, 12, 150);  -- Tolga (suspended): (120 + 30) - 0 = 150
+SELECT user_id, user_id, 0 FROM user_account ORDER BY user_id;
 
 -- ============================================================================
 -- 5. skill_category (12 rows: 3-level parent/child hierarchy)
@@ -98,7 +88,7 @@ VALUES
     (12, 11,   'Figma Prototyping', 'Interactive component libraries, auto-layout, and clickable prototypes');
 
 -- ============================================================================
--- 6. teaching_listing (7 rows: covers active, paused, completed, draft, removed;
+-- 6. teaching_listing (10 rows: covers active, paused, completed, draft, removed;
 --    beginner/intermediate/advanced; online/in_person/hybrid; 30/60/90 min;
 --    reusable listings generating multiple sessions)
 -- ============================================================================
@@ -127,12 +117,24 @@ VALUES
     (6, 8,  7,  'Full-Stack Web Development with React & Node.js',
         'Building RESTful APIs and single-page applications from scratch.',
         'intermediate', 90, 6.00,  4,  'online',    'Discord',                        'University email',        'Syllabus draft being finalized for next month',     'draft',     CURRENT_TIMESTAMP - INTERVAL '4 days'),
-    (7, 12, 5,  'Guaranteed Python Exam & Homework Solver',
-        'Send your graded lab assignments and get ready-made solutions fast.',
-        'advanced',     30, 2.00,  4,  'online',    'Telegram',                       'Direct message',          'Available anytime before submission deadlines',     'removed',   CURRENT_TIMESTAMP - INTERVAL '13 days');
+    (7, 12, 5,  'Python Assignment Help (Archived)',
+        'Historical listing removed after a moderation review.',
+        'advanced',     30, 2.00,  4,  'online',    NULL,                             NULL,                      NULL,     'removed',   CURRENT_TIMESTAMP - INTERVAL '13 days'),
+    (8, 6, 12, 'Build a Figma component library',
+        'Create reusable components and variants for a campus app.',
+        'intermediate', 45, 3.00, 4, 'hybrid', 'Campus design studio', 'University email',
+        'Weekday afternoons', 'active', CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (9, 5, 10, 'Fingerstyle guitar practice',
+        'Practice alternating bass and a short melody. Bring an acoustic guitar.',
+        'intermediate', 30, 2.00, 4, 'in_person', 'Tınaztepe Student Center', 'University email',
+        'Wednesday lunch breaks', 'active', CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (10, 4, 9, 'Writing a research abstract',
+        'Draft a concise abstract with a clear objective, method, and result.',
+        'beginner', 45, 3.00, 4, 'online', 'University video call', 'University email',
+        'Thursday afternoons', 'active', CURRENT_TIMESTAMP - INTERVAL '2 days');
 
 -- ============================================================================
--- 7. learning_request (20 rows: accepted, pending, rejected, withdrawn;
+-- 7. learning_request (19 rows: accepted, pending, rejected, withdrawn;
 --    responded_at IS NULL OR responded_at >= requested_at; no self-requests)
 -- ============================================================================
 INSERT INTO learning_request (
@@ -151,15 +153,14 @@ VALUES
     (8,  7,  7, 'accepted',  'Hoping for a quick 30-minute review of Python recursion concepts.',           CURRENT_TIMESTAMP - INTERVAL '12 days',  CURRENT_TIMESTAMP - INTERVAL '11 days'),
     (9,  4,  1, 'accepted',  'I would like an introductory Python session for corpus text processing.',     CURRENT_TIMESTAMP - INTERVAL '3 days',   CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (10, 7,  2, 'accepted',  'Signing up for next week''s group English speaking club.',                    CURRENT_TIMESTAMP - INTERVAL '3 days',   CURRENT_TIMESTAMP - INTERVAL '2 days'),
-    (11, 8,  2, 'accepted',  'Joining from Ege University to practice technical English speaking.',         CURRENT_TIMESTAMP - INTERVAL '3 days',   CURRENT_TIMESTAMP - INTERVAL '2 days'),
+    (11, 6,  2, 'accepted',  'Practicing technical English for a design portfolio presentation.',         CURRENT_TIMESTAMP - INTERVAL '3 days',   CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (12, 10, 2, 'accepted',  'Count me in for the upcoming group conversation session!',                    CURRENT_TIMESTAMP - INTERVAL '3 days',   CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (13, 7,  1, 'accepted',  'Requesting an individual Python fundamentals slot.',                          CURRENT_TIMESTAMP - INTERVAL '9 days',   CURRENT_TIMESTAMP - INTERVAL '8 days'),
     (14, 3,  2, 'accepted',  'Requesting a one-to-one English speaking practice slot.',                     CURRENT_TIMESTAMP - INTERVAL '8 days',   CURRENT_TIMESTAMP - INTERVAL '7 days'),
     (15, 6,  3, 'accepted',  'Interested in learning database schema best practices for my design app.',    CURRENT_TIMESTAMP - INTERVAL '7 days',   CURRENT_TIMESTAMP - INTERVAL '6 days'),
     (16, 10, 1, 'accepted',  'Requesting a beginner Python session for parametric design scripting.',       CURRENT_TIMESTAMP - INTERVAL '5 days',   CURRENT_TIMESTAMP - INTERVAL '4 days'),
-    -- Non-accepted lifecycle requests (17..20)
-    (17, 8,  1, 'pending',   'Hi! Do you have an available evening slot next week for Python basics?',      CURRENT_TIMESTAMP - INTERVAL '1 day',    NULL),
-    (18, 10, 3, 'pending',   'Can a beginner join the PostgreSQL session after finishing basic SQL?',       CURRENT_TIMESTAMP - INTERVAL '12 hours', NULL),
+    -- Selin's pending request starts the live acceptance and scheduling walkthrough.
+    (18, 10, 1, 'pending',   'Can we practice Python loops with a design example?',       CURRENT_TIMESTAMP - INTERVAL '12 hours', NULL),
     (19, 12, 2, 'rejected',  'Put me in tonight''s speaking session immediately.',                          CURRENT_TIMESTAMP - INTERVAL '11 days',  CURRENT_TIMESTAMP - INTERVAL '10 days'),
     (20, 9,  4, 'withdrawn', 'Withdrawing request due to a faculty board meeting on Wednesdays.',           CURRENT_TIMESTAMP - INTERVAL '9 days',   NULL);
 
@@ -173,21 +174,21 @@ INSERT INTO teaching_session (
 )
 VALUES
     -- Completed sessions (1..6)
-    (1,  1, 'individual', CURRENT_TIMESTAMP - INTERVAL '9 days',  60, 'completed', 'https://meet.google.com/deu-py-s01',                 CURRENT_TIMESTAMP - INTERVAL '9 days'  + INTERVAL '2 hours'),
-    (2,  3, 'individual', CURRENT_TIMESTAMP - INTERVAL '8 days',  90, 'completed', 'DEU CSE Lab B-204 + https://meet.google.com/pg-s02', CURRENT_TIMESTAMP - INTERVAL '8 days'  + INTERVAL '2 hours'),
+    (1,  1, 'individual', CURRENT_TIMESTAMP - INTERVAL '9 days',  60, 'completed', 'Demo video call',                 CURRENT_TIMESTAMP - INTERVAL '9 days'  + INTERVAL '2 hours'),
+    (2,  3, 'individual', CURRENT_TIMESTAMP - INTERVAL '8 days',  90, 'completed', 'DEU CSE Lab B-204 or demo video call', CURRENT_TIMESTAMP - INTERVAL '8 days'  + INTERVAL '2 hours'),
     (3,  4, 'individual', CURRENT_TIMESTAMP - INTERVAL '8 days',  30, 'completed', 'Tınaztepe Student Center Music Corner',              CURRENT_TIMESTAMP - INTERVAL '8 days'  + INTERVAL '1 hour'),
-    (4,  2, 'group',      CURRENT_TIMESTAMP - INTERVAL '7 days',  60, 'completed', 'https://zoom.us/j/99401002004',                      CURRENT_TIMESTAMP - INTERVAL '7 days'  + INTERVAL '2 hours'),
-    (5,  5, 'individual', CURRENT_TIMESTAMP - INTERVAL '7 days',  60, 'completed', 'https://meet.google.com/deu-figma-s05',              CURRENT_TIMESTAMP - INTERVAL '7 days'  + INTERVAL '2 hours'),
-    (6,  7, 'individual', CURRENT_TIMESTAMP - INTERVAL '10 days', 30, 'completed', 'https://meet.google.com/temp-py-s06',                CURRENT_TIMESTAMP - INTERVAL '10 days' + INTERVAL '1 hour'),
+    (4,  2, 'group',      CURRENT_TIMESTAMP - INTERVAL '7 days',  60, 'completed', 'Demo video call',                      CURRENT_TIMESTAMP - INTERVAL '7 days'  + INTERVAL '2 hours'),
+    (5,  5, 'individual', CURRENT_TIMESTAMP - INTERVAL '7 days',  60, 'completed', 'Demo video call',              CURRENT_TIMESTAMP - INTERVAL '7 days'  + INTERVAL '2 hours'),
+    (6,  7, 'individual', CURRENT_TIMESTAMP - INTERVAL '10 days', 30, 'completed', 'Demo video call',                CURRENT_TIMESTAMP - INTERVAL '10 days' + INTERVAL '1 hour'),
     -- Scheduled future sessions (7..8)
-    (7,  1, 'individual', CURRENT_TIMESTAMP + INTERVAL '3 days',  60, 'scheduled', 'https://meet.google.com/deu-py-s07',                 NULL),
-    (8,  2, 'group',      CURRENT_TIMESTAMP + INTERVAL '5 days',  60, 'scheduled', 'https://zoom.us/j/99401002008',                      NULL),
+    (7,  1, 'individual', CURRENT_TIMESTAMP + INTERVAL '3 days',  60, 'scheduled', 'Demo video call',                 NULL),
+    (8,  2, 'group',      CURRENT_TIMESTAMP + INTERVAL '5 days',  60, 'scheduled', 'Demo video call',                      NULL),
     -- Cancelled sessions (9..11: free, learner late penalty, instructor late penalty)
-    (9,  1, 'individual', CURRENT_TIMESTAMP - INTERVAL '6 days',  60, 'cancelled', 'https://meet.google.com/deu-py-s09',                 NULL),
-    (10, 2, 'individual', CURRENT_TIMESTAMP - INTERVAL '5 days',  60, 'cancelled', 'https://zoom.us/j/99401002010',                      NULL),
-    (11, 3, 'individual', CURRENT_TIMESTAMP - INTERVAL '4 days',  90, 'cancelled', 'https://meet.google.com/deu-pg-s11',                 NULL),
+    (9,  1, 'individual', CURRENT_TIMESTAMP - INTERVAL '6 days',  60, 'cancelled', 'Demo video call',                 NULL),
+    (10, 2, 'individual', CURRENT_TIMESTAMP - INTERVAL '5 days',  60, 'cancelled', 'Demo video call',                      NULL),
+    (11, 3, 'individual', CURRENT_TIMESTAMP - INTERVAL '4 days',  90, 'cancelled', 'Demo video call',                 NULL),
     -- Disputed session (12)
-    (12, 1, 'individual', CURRENT_TIMESTAMP - INTERVAL '2 days',  60, 'disputed',  'https://meet.google.com/deu-py-s12',                 CURRENT_TIMESTAMP - INTERVAL '2 days'  + INTERVAL '1 hour');
+    (12, 1, 'individual', CURRENT_TIMESTAMP - INTERVAL '2 days',  60, 'disputed',  'Demo video call',                 CURRENT_TIMESTAMP - INTERVAL '2 days'  + INTERVAL '1 hour');
 
 -- ============================================================================
 -- 9. session_participant (16 rows: each linked to a valid accepted learning_request,
@@ -214,9 +215,9 @@ VALUES
     (8,  6,  7,  8,  'attended',  CURRENT_TIMESTAMP - INTERVAL '11 days', CURRENT_TIMESTAMP - INTERVAL '10 days' + INTERVAL '1 hour'),
     -- S7 scheduled future individual
     (9,  7,  4,  9,  'enrolled',  CURRENT_TIMESTAMP - INTERVAL '2 days',  NULL),
-    -- S8 scheduled future group (3 learners: users 7, 8, 10)
+    -- S8 scheduled future group (3 pilot learners: users 7, 6, 10)
     (10, 8,  7,  10, 'enrolled',  CURRENT_TIMESTAMP - INTERVAL '2 days',  NULL),
-    (11, 8,  8,  11, 'enrolled',  CURRENT_TIMESTAMP - INTERVAL '2 days',  NULL),
+    (11, 8,  6,  11, 'enrolled',  CURRENT_TIMESTAMP - INTERVAL '2 days',  NULL),
     (12, 8,  10, 12, 'enrolled',  CURRENT_TIMESTAMP - INTERVAL '2 days',  NULL),
     -- S9..S11 cancelled sessions
     (13, 9,  7,  13, 'cancelled', CURRENT_TIMESTAMP - INTERVAL '8 days',  NULL),
@@ -264,7 +265,7 @@ VALUES
     (3, 11, 2, CURRENT_TIMESTAMP - INTERVAL '4 days' - INTERVAL '30 minutes','Urgent family errand; instructor cancelling 30 minutes before start.', 'late_penalty');
 
 -- ============================================================================
--- 13. credit_transaction (22 rows: WELCOME_BONUS, REFERRAL_BONUS, LESSON_PAYMENT,
+-- 13. credit_transaction (23 rows: WELCOME_BONUS, REFERRAL_BONUS, LESSON_PAYMENT,
 --     CANCELLATION_PENALTY; strictly <= 1 non-null context per row)
 -- ============================================================================
 INSERT INTO credit_transaction (
@@ -273,7 +274,7 @@ INSERT INTO credit_transaction (
     transaction_type, amount, created_at
 )
 VALUES
-    -- Welcome bonuses for all 10 verified members (+120 each; admin & pending user excluded)
+    -- Welcome bonuses for verified members (+120 each; admin & pending user excluded)
     (1,  NULL, 2,  NULL, NULL, NULL, 'WELCOME_BONUS',        120, CURRENT_TIMESTAMP - INTERVAL '25 days'),
     (2,  NULL, 3,  NULL, NULL, NULL, 'WELCOME_BONUS',        120, CURRENT_TIMESTAMP - INTERVAL '25 days'),
     (3,  NULL, 4,  NULL, NULL, NULL, 'WELCOME_BONUS',        120, CURRENT_TIMESTAMP - INTERVAL '25 days'),
@@ -299,8 +300,17 @@ VALUES
     -- Lesson payment for completed individual session S5
     (20, 8,    6,  5,    NULL, NULL, 'LESSON_PAYMENT',       60,  CURRENT_TIMESTAMP - INTERVAL '7 days'  + INTERVAL '2 hours'),
     -- Late cancellation penalties (cancellation_id populated, session_id IS NULL)
-    (21, 3,    4,  NULL, NULL, 2,    'CANCELLATION_PENALTY', 20,  CURRENT_TIMESTAMP - INTERVAL '5 days'  - INTERVAL '1 hour'),
-    (22, 2,    6,  NULL, NULL, 3,    'CANCELLATION_PENALTY', 30,  CURRENT_TIMESTAMP - INTERVAL '4 days'  - INTERVAL '30 minutes');
+    (21, 3,    4,  NULL, NULL, 2,    'CANCELLATION_PENALTY', 15,  CURRENT_TIMESTAMP - INTERVAL '5 days'  - INTERVAL '1 hour'),
+    (22, 2,    6,  NULL, NULL, 3,    'CANCELLATION_PENALTY', 15,  CURRENT_TIMESTAMP - INTERVAL '4 days'  - INTERVAL '30 minutes'),
+    (23, NULL, 13, NULL, NULL, NULL, 'WELCOME_BONUS', 120, CURRENT_TIMESTAMP - INTERVAL '1 day');
+
+-- Reconcile every wallet with the ledger, including those with no transactions.
+UPDATE credit_account AS wallet
+SET balance = COALESCE(
+    (SELECT SUM(amount) FROM credit_transaction WHERE destination_account_id = wallet.credit_account_id), 0
+) - COALESCE(
+    (SELECT SUM(amount) FROM credit_transaction WHERE source_account_id = wallet.credit_account_id), 0
+);
 
 -- ============================================================================
 -- 14. dispute (4 rows: open, under_review, resolved, dismissed;

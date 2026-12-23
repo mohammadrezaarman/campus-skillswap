@@ -198,7 +198,7 @@ BEGIN
             verification_status, account_status, system_role, created_at
         )
         VALUES (
-            'Clone User', 'ayse.yilmaz@ogr.deu.edu.tr',
+            'Clone User', (SELECT email FROM user_account WHERE user_id = 2),
             '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
             'verified', 'active', 'member', CURRENT_TIMESTAMP
         );
