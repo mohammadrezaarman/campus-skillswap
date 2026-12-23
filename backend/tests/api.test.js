@@ -75,6 +75,8 @@ test('public endpoints, login, welcome, profile, access control',async () => {
   const profile = await api('/users/'+teacher.user_id);
   assert.equal(profile.email,undefined);
   assert.equal(profile.bio,'Test bio');
+  assert.equal(profile.review_count,0);
+  assert.equal(profile.average_rating,null);
   await api('/admin/query-logs',teacher,undefined,403);
   await api('/categories',admin,{ name:'Subcategory',parent_category_id:5 },201);
 });
@@ -108,11 +110,26 @@ test('individual settlement, privacy, quota and unique review',async () => {
   await Promise.all([api(path+'/confirm',a,{}),api(path+'/confirm',a,{})]);
   assert.equal(await balance(a),60);
   assert.equal(await balance(teacher),180);
-  await api(path+'/reviews',a,{ rating:5 },201);
+  const review = await api(path+'/reviews',a,{ rating:5,comment:'Excellent lesson' },201);
+  assert.equal(review.comment,'Excellent lesson');
+  assert.equal(review.rating,5);
+  assert.ok(review.review_id && Number.isFinite(Date.parse(review.created_at)));
   await api(path+'/reviews',a,{ rating:4 },409);
   const detail = await api('/listings/'+listing);
   assert.equal(detail.remaining_hours,9);
   assert.equal(detail.reviews.length,1);
+});
+
+test('ratings view matches public profile and both procedure calls are audited',async () => {
+  const profile = await api('/users/'+teacher.user_id);
+  assert.equal(profile.review_count,1);
+  assert.equal(Number(profile.average_rating),5);
+  const { rows } = await pool.query(`SELECT user_id,sql_text,params,executed_at FROM query_log
+    WHERE success AND (sql_text LIKE 'CALL respond_to_request(%' OR sql_text LIKE 'CALL submit_review(%')`);
+  assert.ok(rows.some(r => r.user_id === teacher.user_id && r.sql_text.startsWith('CALL respond_to_request')));
+  const saved = rows.find(r => r.user_id === a.user_id && r.sql_text.startsWith('CALL submit_review'));
+  assert.equal(JSON.parse(saved.params)[3],'[REDACTED]');
+  assert.ok(rows.every(r => r.executed_at instanceof Date));
 });
 
 test('group roster and three discounted transfers',async () => {

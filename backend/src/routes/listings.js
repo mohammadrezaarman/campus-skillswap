@@ -145,10 +145,7 @@ router.patch('/requests/:id',route('user',({ uid,id,b }) => db.withTransaction(a
     await activeListing(tx,request.listing_id,uid);
     await requireMembers(tx,[request.learner_user_id]);
   }
-  const r = await one(tx,`SELECT r.*,l.instructor_user_id FROM learning_request r
-    JOIN teaching_listing l USING(listing_id) WHERE request_id=$1 FOR UPDATE OF r`,[id]);
-  check(uid === (status === 'withdrawn' ? r.learner_user_id : r.instructor_user_id),403,'Wrong role');
-  check(r.request_status === 'pending',409,'Already answered');
-  return one(tx,'UPDATE learning_request SET request_status=$2,responded_at=NOW() WHERE request_id=$1 RETURNING *',[id,status]);
+  const { result } = await one(tx,'CALL respond_to_request($1,$2,$3,NULL)',[id,uid,status]);
+  return result;
 })));
 module.exports = { router,reserve,activeListing };

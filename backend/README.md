@@ -23,7 +23,7 @@ runner never pulls images or starts the Compose stack.
 
 Each invocation renders Compose with .env.example, checks backend variables,
 then creates a private network namespace with loopback only and a
-temporary PostgreSQL data directory in RAM. It runs both SQL checks and
+temporary PostgreSQL data directory in RAM. It runs all three SQL scripts in `db/queries/` and
 `npm test` against that instance. The suite starts Express on an ephemeral port
 and promotes a freshly registered test account. Seed passwords are unchanged.
 The runner stops only its own temporary database. Direct tests reject the
@@ -94,6 +94,18 @@ tests `1,2` in a disposable container without changing local settings.
   and workflow fields in descending ID order. Neither returns email or password hashes.
 - Listings, notifications, wallet transactions, admin directories and both admin histories accept
   limit (1–100, default 25) and offset (default 0).
+
+## Stored procedures and ratings
+
+The database must contain [04_phase3.sql](../db/init/04_phase3.sql).
+`PATCH /requests/:id` calls `respond_to_request` after the application checks
+the actor and, for acceptance, verifies both memberships and listing availability.
+`POST /sessions/:id/reviews` calls `submit_review` with the authenticated user ID
+and configured rating bounds. The query log stores the parameterized `CALL`
+for each procedure. The review comment is redacted. Statements executed internally
+by PostgreSQL do not generate additional application log entries.
+`GET /users/:id` reads `v_instructor_ratings` and returns a count of zero
+and a null average for users without teaching listings.
 
 ## Credit integrity and SQL logging
 

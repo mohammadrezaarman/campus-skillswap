@@ -41,7 +41,19 @@ function route(access, fn, status = 200) {
     } catch (err) { next(err); }
   };
 }
+// Map only known business errors. Keep database error details out of API responses.
+const decisionErrors = new Map([
+  ['CS001',[404,'Record not found']],
+  ['CS002',[403,'Wrong role']],
+  ['CS003',[409,'Already answered']],
+  ['CS004',[409,'Listing inactive']],
+]);
 function errors(err, req, res, next) {
+  const decision = decisionErrors.get(err.code);
+  if (decision) return res.status(decision[0]).json({ error:decision[1] });
+  if (err.code === '23514' && err.constraint === 'review_requires_attendance') {
+    return res.status(403).json({ error:'Completed attendance required' });
+  }
   const status = err.httpStatus || ({23505:409,23503:422,23514:422,'22003':422,'40P01':409})[err.code]
     || (err.status >= 400 && err.status < 500 ? err.status : 500);
   if (status === 500) console.error('Request failed', err.code || err.name);

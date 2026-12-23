@@ -11,6 +11,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 | ER model (15 entities, 28 relationships) | Done |
 | Relational schema for PostgreSQL 16 | Done |
 | SQL scripts, indexes, seed data | Done |
+| [Phase III database](docs/Phase_3_Database.md) | Setup, tests and examples for 3 triggers, 3 views, 3 cascading foreign keys and 2 procedures |
 | Docker Compose (PostgreSQL + Adminer + backend) | Done |
 | SQL query logging (`query_log` table) | Done |
 | Backend API (Node.js / Express) | Implemented and tested in isolation |
@@ -40,6 +41,13 @@ For a new checkout, copy [.env.example](.env.example) to `.env` with `Copy-Item 
 - Keep `BIND_HOST=127.0.0.1` in the root `.env` for local-only backend access. This is the default when omitted.
 - Compose defaults to development. Set a private `JWT_SECRET` to keep tokens valid across restarts. Without it, development generates a new key on startup. Production requires a secret. `JWT_EXPIRES_IN` defaults to seven days. Set `CORS_ORIGIN` to the React app's exact origin to restrict development access.
 - The remaining keys configure verification, credits, referrals, group pricing, cancellations, ratings and quotas. See [backend settings and API examples](backend/README.md). Domain-based auto-verification is for demos only.
+
+### Database versions
+
+A fresh database runs all four files in `db/init/` in order. When reusing an
+existing volume, [apply the Phase III upgrade](docs/Phase_3_Database.md#existing-volumes)
+before starting this version of Express. The profile, request and review routes
+depend on those objects. Rebuilding the container alone does not upgrade an existing database.
 
 ### First startup
 

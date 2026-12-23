@@ -348,6 +348,26 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     }
   });
 
+  test('two concurrent decisions cannot replace each other',async () => {
+    const { teacher,a,base } = context();
+    const id = await request(await listing(),a,false);
+    const decide = async status => {
+      const response = await fetch(base+'/requests/'+id,{
+        method:'PATCH',headers:{ Authorization:'Bearer '+teacher.token,'Content-Type':'application/json' },
+        body:JSON.stringify({ status })
+      });
+      return { code:response.status, data:await response.json(), status };
+    };
+    const results = await Promise.all([decide('accepted'),decide('rejected')]);
+    assert.deepEqual(results.map(r => r.code).sort(),[200,409]);
+    assert.equal(results.find(r => r.code === 409).data.error,'Already answered');
+    const winner = results.find(r => r.code === 200);
+    assert.equal(winner.data.request_status,winner.status);
+    const { rows:[saved] } = await pool.query('SELECT * FROM learning_request WHERE request_id=$1',[id]);
+    assert.equal(saved.request_status,winner.status);
+    assert.ok(saved.responded_at);
+  });
+
   test('category ancestry, combined search filters, invalid parent and cyclic fixture',async () => {
     const { teacher,admin } = context();
     const id = await listing();

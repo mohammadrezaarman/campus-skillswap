@@ -139,10 +139,9 @@ router.post('/sessions/:id/cancel',mutate(async ({ tx,s,id,uid,instructor,people
 }));
 
 router.post('/sessions/:id/reviews',route('user',async ({ id,uid,b }) => {
-  const [p] = await rows(db,`SELECT participant_id FROM session_participant JOIN teaching_session USING(session_id)
-    WHERE session_id=$1 AND learner_user_id=$2 AND participation_status='attended' AND session_status='completed'`,[id,uid]);
-  check(p,403,'Completed attendance required');
-  return one(db,'INSERT INTO review(participant_id,rating,comment,created_at) VALUES($1,$2,$3,NOW()) RETURNING *',
-    [p.participant_id,int(b.rating,rules.RATING_MIN,rules.RATING_MAX),optional(b.comment)]);
+  const rating = int(b.rating,rules.RATING_MIN,rules.RATING_MAX);
+  const { result } = await one(db,'CALL submit_review($1,$2,$3,$4,NULL,$5,$6)',
+    [id,uid,rating,optional(b.comment),rules.RATING_MIN,rules.RATING_MAX],{ redactParams:[3] });
+  return result;
 },201));
 module.exports = router;
