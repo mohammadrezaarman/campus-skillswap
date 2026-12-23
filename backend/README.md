@@ -75,12 +75,15 @@ tests `1,2` in a disposable container without changing local settings.
   request ID order. Reading the inbox leaves the count unchanged. Accepted,
   rejected and withdrawn requests disappear, as do requests on removed
   listings. Use GET /requests?role=instructor
-  for the full request history. No email or read receipts are generated.
+  for the full request history. Each request includes `request_used`, which
+  stays true after cancellation. No email or read receipts are generated.
 - POST /sessions takes listing_id, request_ids, session_type (individual or group),
   scheduled_at (ISO with zone), optional duration_minutes and meeting_details.
   Add a request_id at /sessions/:id/participants before confirmations start.
   POST to /confirm with an empty object, /cancel with an optional reason,
   or /reviews with rating and optional comment under the session URL.
+  GET /sessions/:id includes `my_review` for the signed-in learner, or null.
+  The instructor can check `cancelled_learner_ids` when adding group participants.
 - POST /disputes takes description and optional transaction_id. Admin mutations
   require reason. POST /admin/disputes/:id/review moves an open dispute to
   under_review. POST /admin/disputes/:id/resolve accepts either state, with

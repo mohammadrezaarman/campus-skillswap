@@ -44,8 +44,8 @@ For a new checkout, copy [.env.example](.env.example) to `.env` with `Copy-Item 
 
 ### Database versions
 
-A fresh database runs all four files in `db/init/` in order. When reusing an
-existing volume, [apply the Phase III upgrade](docs/Phase_3_Database.md#existing-volumes)
+A fresh database runs the SQL files in `db/init/` in order. When reusing an
+existing volume, [apply any missing migrations](docs/Phase_3_Database.md#existing-volumes)
 before starting this version of Express. The profile, request and review routes
 depend on those objects. Rebuilding the container alone does not upgrade an existing database.
 

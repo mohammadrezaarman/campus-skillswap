@@ -133,7 +133,8 @@ router.get('/notifications',route('user',({ uid,q }) => one(db,`WITH pending AS 
     ARRAY(SELECT to_jsonb(p) FROM pending p ORDER BY p.request_id DESC LIMIT $2 OFFSET $3) AS requests
   FROM pending`,[uid,...page(q)])));
 
-router.get('/requests',route('user',({ uid,q }) => rows(db,`SELECT r.*,l.title,l.instructor_user_id
+router.get('/requests',route('user',({ uid,q }) => rows(db,`SELECT r.*,l.title,l.instructor_user_id,
+    EXISTS (SELECT 1 FROM session_participant p WHERE p.request_id=r.request_id) AS request_used
   FROM learning_request r JOIN teaching_listing l USING(listing_id)
   WHERE (($2 <> 'instructor' AND learner_user_id=$1) OR ($2 <> 'learner' AND instructor_user_id=$1))
   AND ($3::text IS NULL OR request_status=$3) ORDER BY request_id DESC`,

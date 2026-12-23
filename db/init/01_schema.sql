@@ -95,8 +95,6 @@ CREATE TABLE session_participant (
     participation_status VARCHAR(20) NOT NULL,
     joined_at TIMESTAMPTZ NOT NULL,
     learner_confirmed_at TIMESTAMPTZ
-    -- Proposal (requires team approval; increases UNIQUE baseline count from 4 to 5):
-    -- , CONSTRAINT uq_session_participant_learner UNIQUE (session_id, learner_user_id)
 );
 
 CREATE TABLE review (

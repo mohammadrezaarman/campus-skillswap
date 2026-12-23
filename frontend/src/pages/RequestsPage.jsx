@@ -22,7 +22,6 @@ export default function RequestsPage() {
 
   const [incoming, setIncoming] = useState([]);
   const [outgoing, setOutgoing] = useState([]);
-  const [usedRequestIds, setUsedRequestIds] = useState(new Set());
   const [userNames, setUserNames] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -45,28 +44,12 @@ export default function RequestsPage() {
     setLoading(true);
     setError('');
     try {
-      const [inRows, outRows, sessions] = await Promise.all([
+      const [inRows, outRows] = await Promise.all([
         api.getRequests({ role: 'instructor' }),
         api.getRequests({ role: 'learner' }),
-        api.getSessions().catch(() => []),
       ]);
       setIncoming(inRows || []);
       setOutgoing(outRows || []);
-
-      // Fetch participants of instructor's sessions so we know which accepted requests are already enrolled
-      const myInstructorSessions = (sessions || []).filter(
-        (s) => s.instructor_user_id === user.user_id
-      );
-      const sessionDetails = await Promise.all(
-        myInstructorSessions.map((s) => api.getSession(s.session_id).catch(() => null))
-      );
-      const used = new Set();
-      for (const det of sessionDetails) {
-        for (const p of det?.participants || []) {
-          used.add(p.request_id);
-        }
-      }
-      setUsedRequestIds(used);
 
       // Resolve user names for display
       const idsToResolve = new Set([
@@ -104,18 +87,22 @@ export default function RequestsPage() {
     }
   }
 
-  // Accepted incoming requests that haven't been enrolled into an active/completed session
+  // Cancellation does not make a request available again.
   const availableAccepted = incoming.filter(
-    (r) => r.request_status === 'accepted' && !usedRequestIds.has(r.request_id)
+    (r) => r.request_status === 'accepted' && !r.request_used
   );
   const listingsWithAccepted = Array.from(
     new Map(availableAccepted.map((r) => [r.listing_id, { listing_id: r.listing_id, title: r.title }])).values()
   );
 
   useEffect(() => {
-    if (!scheduleListingId && listingsWithAccepted.length > 0) {
-      const firstId = String(listingsWithAccepted[0].listing_id);
-      setScheduleListingId(firstId);
+    if (!listingsWithAccepted.some((listing) => String(listing.listing_id) === scheduleListingId)) {
+      const firstId = listingsWithAccepted[0]?.listing_id;
+      const nextListingId = firstId ? String(firstId) : '';
+      if (nextListingId !== scheduleListingId) {
+        setScheduleListingId(nextListingId);
+        setSelectedRequestIds([]);
+      }
     }
   }, [listingsWithAccepted, scheduleListingId]);
 
@@ -145,6 +132,11 @@ export default function RequestsPage() {
 
     const minGroup = rules?.GROUP_MIN_PARTICIPANTS ?? 2;
     const maxGroup = rules?.GROUP_MAX_PARTICIPANTS ?? 10;
+    if (selectedRequestIds.some((id) => !requestsForSelectedListing.some((r) => r.request_id === id))) {
+      setSelectedRequestIds([]);
+      setError('A selected request is no longer available. Choose an unused accepted request.');
+      return;
+    }
     if (sessionType === 'individual' && selectedRequestIds.length !== 1) {
       setError('Select exactly 1 accepted request for an individual session.');
       return;
@@ -172,6 +164,7 @@ export default function RequestsPage() {
       const created = await api.createSession(payload);
       navigate(`/sessions/${created.session_id}`);
     } catch (err) {
+      await loadData();
       setError(err.message || 'Could not schedule session');
     } finally {
       setScheduling(false);
@@ -273,9 +266,9 @@ export default function RequestsPage() {
                         </td>
                         <td>
                           <StatusBadge value={req.request_status} />
-                          {req.request_status === 'accepted' && usedRequestIds.has(req.request_id) && (
+                          {req.request_status === 'accepted' && req.request_used && (
                             <div className="subtle" style={{ marginTop: '0.2rem' }}>
-                              Scheduled ✓
+                              Used for a session
                             </div>
                           )}
                         </td>
@@ -314,8 +307,7 @@ export default function RequestsPage() {
             <h2 className="card-title">Schedule a Session from Accepted Requests</h2>
             {listingsWithAccepted.length === 0 ? (
               <p className="muted" style={{ margin: 0 }}>
-                Accept one or more incoming pending requests above to schedule a 1-on-1 or group
-                teaching session.
+                Accept a new request to schedule a session. Each request can be used once.
               </p>
             ) : (
               <form onSubmit={handleScheduleSession}>

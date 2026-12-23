@@ -4,19 +4,20 @@
 
 ## Setup
 
-For an empty PostgreSQL 16 database, the Compose entrypoint applies the files in `db/init` in order. The first three files still create the domain schema, sample data and query log. The fourth file adds the database objects and replaces three foreign keys in a single transaction.
+For an empty PostgreSQL 16 database, the Compose entrypoint applies the files in `db/init` in order. The first three files still create the domain schema, sample data and query log. The fourth file adds the database objects and replaces three foreign keys in a single transaction. The fifth file adds enrollment uniqueness and category cycle checks.
 
 ### Existing volumes
 
 Keep existing data. Back up the database before changing its schema. The following upgrade assumes the schema from `01_schema.sql` and the query log from `03_query_log.sql` already exist and the project directory is mounted by Compose. If the log is missing, apply its script first. Do not rerun the seed on a populated database.
 
-From the repository root, with the database service running, use a quiet period for the three short table locks.
+From the repository root, with the database service running, apply missing migrations in order during a quiet period. On a volume already upgraded in Phase III, start with `05_workflow_integrity.sql`.
 
 ```sh
 docker compose exec -T db sh -c 'psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /docker-entrypoint-initdb.d/04_phase3.sql'
+docker compose exec -T db sh -c 'psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /docker-entrypoint-initdb.d/05_workflow_integrity.sql'
 ```
 
-Confirm the script ends with `COMMIT` before starting the matching backend. A lock wait longer than five seconds aborts the upgrade. The transaction rolls back on error. Renamed constraints or custom schema variants require review before applying this script. The upgrade preserves rows and does not retroactively validate every old record against the new triggers.
+Confirm each migration ends with `COMMIT` before starting the matching backend. A lock wait longer than five seconds aborts the current migration. Migration 05 also rolls back if existing enrollments are duplicated or categories already form a cycle. Inspect and resolve the conflicting records before retrying. Both migrations preserve history.
 
 After a successful commit, rebuild and start the backend from the same revision.
 
@@ -109,4 +110,4 @@ WHERE sql_text LIKE 'CALL respond_to_request(%'
 ORDER BY log_id DESC LIMIT 10;
 ```
 
-This milestone leaves the original seed and UI unchanged. Direct edits to underlying tables can still bypass policies enforced only by the API or a procedure, including the configurable rating range and one-time use of requests. Category cycle handling and the cancellation screen remain separate review items.
+Migration 05 enforces one enrollment per request and per learner in a session, including cancelled enrollments. It also prevents category cycles. Rating bounds and whether cancellation penalties may cause a negative balance remain configurable application policies. Direct SQL writes must respect those policies.

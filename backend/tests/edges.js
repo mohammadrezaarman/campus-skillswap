@@ -368,23 +368,24 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     assert.ok(saved.responded_at);
   });
 
-  test('category ancestry, combined search filters, invalid parent and cyclic fixture',async () => {
+  test('category filters and invalid or concurrent reparenting',async () => {
     const { teacher,admin } = context();
     const id = await listing();
     const filter = '/listings?category_id=4&level=advanced&teaching_mode=hybrid&q=Boundary&limit=1&instructor_user_id='+teacher.user_id;
     assert.equal((await api(filter))[0].listing_id,id);
     assert.ok(!(await api('/listings?category_id=1')).some(l => l.listing_id === id));
     await api('/categories',admin,{ name:'Missing',parent_category_id:2147483647 },404);
-    // POST generates the ID. Simulate pre-existing corruption using only fresh test categories.
     const first = await api('/categories',admin,{ name:'First' },201);
     const second = await api('/categories',admin,{ name:'Second',parent_category_id:first.category_id },201);
-    await pool.query('UPDATE skill_category SET parent_category_id=$1 WHERE category_id=$2',[second.category_id,first.category_id]);
-    try {
-      await api('/categories',admin,{ name:'Third',parent_category_id:second.category_id },409);
-      assert.deepEqual(await api('/listings?category_id='+first.category_id),[]);
-    } finally {
-      await pool.query('UPDATE skill_category SET parent_category_id=NULL WHERE category_id=$1',[first.category_id]);
-    }
+    const third = await api('/categories',admin,{ name:'Third',parent_category_id:second.category_id },201);
+    const reparent = (child,parent) => pool.query('UPDATE skill_category SET parent_category_id=$1 WHERE category_id=$2',
+      [parent.category_id,child.category_id]);
+    await assert.rejects(reparent(first,third),{ code:'23514',constraint:'category_acyclic' });
+    assert.deepEqual(await api('/listings?category_id='+first.category_id),[]);
+    const other = await api('/categories',admin,{ name:'Other root' },201);
+    const changes = await Promise.allSettled([reparent(first,other),reparent(other,first)]);
+    assert.equal(changes.filter(change => change.status === 'fulfilled').length,1);
+    assert.ok(['23514','40P01'].includes(changes.find(change => change.status === 'rejected').reason.code));
   });
 
   test('meeting privacy and review eligibility, range and simultaneous submissions',async () => {
@@ -444,6 +445,36 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     const { rows } = await pool.query(`SELECT c.cancellation_type,t.amount FROM cancellation c
       LEFT JOIN credit_transaction t USING(cancellation_id) WHERE c.session_id=$1`,[s.session_id]);
     assert.deepEqual(rows,[{ cancellation_type:'free',amount:null }]);
+  });
+
+  test('cancelled requests stay used and only a new request can be scheduled',async () => {
+    const { teacher,a } = context();
+    const id = await listing();
+    const usedRequest = await request(id,a);
+    const requests = () => api('/requests?role=instructor&status=accepted',teacher);
+    assert.equal((await requests()).find(r => r.request_id === usedRequest).request_used,false);
+    const s = await api('/sessions',teacher,session(id,[usedRequest]),201);
+    await api('/sessions/'+s.session_id+'/cancel',teacher,reason);
+    assert.equal((await requests()).find(r => r.request_id === usedRequest).request_used,true);
+    await api('/sessions',teacher,session(id,[usedRequest]),409);
+
+    const freshRequest = await request(id,a);
+    const next = await api('/sessions',teacher,session(id,[freshRequest]),201);
+    const anotherRequest = await request(id,a);
+    const insert = (sessionId,requestId) => pool.query(`INSERT INTO session_participant
+      (session_id,learner_user_id,request_id,participation_status,joined_at)
+      VALUES ($1,$2,$3,'enrolled',NOW())`,[sessionId,a.user_id,requestId]);
+    await assert.rejects(insert(next.session_id,anotherRequest),
+      { code:'23505',constraint:'uq_session_participant_learner' });
+    const empty = await pool.query(`INSERT INTO teaching_session
+      (listing_id,session_type,scheduled_at,duration_minutes,session_status)
+      VALUES ($1,'individual',$2,30,'scheduled') RETURNING session_id`,[id,session(id,[usedRequest]).scheduled_at]);
+    try {
+      await assert.rejects(insert(empty.rows[0].session_id,usedRequest),
+        { code:'23505',constraint:'uq_session_participant_request' });
+    } finally {
+      await pool.query('DELETE FROM teaching_session WHERE session_id=$1',[empty.rows[0].session_id]);
+    }
   });
 
   test('group insufficiency rolls back every transfer, final confirmation and pending rewards',async () => {
@@ -590,7 +621,7 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     assert.equal(preflight.headers.get('access-control-allow-origin'),'*');
     assert.match(preflight.headers.get('access-control-allow-headers'),/authorization/i);
     const rules = await api('/rules');
-    assert.equal(rules.REFERRAL_TRIGGER,process.env.REFERRAL_TRIGGER);
+    assert.equal(rules.REFERRAL_TRIGGER,process.env.REFERRAL_TRIGGER ?? 'on_verification');
     assert.ok(!Object.keys(rules).some(key => /SECRET|PASSWORD|JWT/.test(key)));
   });
 

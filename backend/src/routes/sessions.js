@@ -58,7 +58,14 @@ router.get('/sessions',route('user',visible));
 router.get('/sessions/:id',route('user',async ctx => {
   const [s] = await visible(ctx);
   check(s,404,'Session not found');
-  return { ...s,participants:await participants(db,ctx.id) };
+  const roster = await participants(db,ctx.id);
+  const learner = roster.find(p => p.learner_user_id === ctx.uid);
+  const [myReview] = learner ? await rows(db,`SELECT review_id,rating,comment,created_at
+    FROM review WHERE participant_id=$1`,[learner.participant_id]) : [];
+  const cancelled = s.instructor_user_id === ctx.uid ? await rows(db,`SELECT learner_user_id
+    FROM session_participant WHERE session_id=$1 AND participation_status='cancelled'`,[ctx.id]) : [];
+  return { ...s,participants:roster,my_review:myReview ?? null,
+    cancelled_learner_ids:cancelled.map(p => p.learner_user_id) };
 }));
 function participants(tx,id) {
   return rows(tx,`SELECT * FROM session_participant WHERE session_id=$1

@@ -33,7 +33,10 @@ export default function SessionsPage() {
   const [confirming, setConfirming] = useState(false);
 
   // Review form state
-  const [rating, setRating] = useState(5);
+  const minRating = rules?.RATING_MIN ?? 1;
+  const maxRating = rules?.RATING_MAX ?? 5;
+  const [rating, setRating] = useState(null);
+  const selectedRating = rating ?? maxRating;
   const [reviewComment, setReviewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
 
@@ -138,10 +141,12 @@ export default function SessionsPage() {
       await refreshMe();
       setCancelModalOpen(false);
       setCancelReason('');
-      setFeedback(
-        `Session #${selectedSession.session_id} cancelled (${c.cancellation_type.replace('_', ' ')}).`
-      );
-      await loadSessions();
+      const policy = c.cancellation_type.replace('_', ' ');
+      setFeedback(isInstructor
+        ? `Session #${selectedSession.session_id} cancelled (${policy}).`
+        : `Your participation in Session #${selectedSession.session_id} was cancelled (${policy}).`);
+      if (!isInstructor && routeSessionId) navigate('/sessions', { replace: true });
+      else await loadSessions();
     } catch (err) {
       setError(err.message || 'Cancellation failed');
     } finally {
@@ -175,14 +180,17 @@ export default function SessionsPage() {
     setSubmittingReview(true);
     try {
       const created = await api.createReview(selectedSession.session_id, {
-        rating: Number(rating),
+        rating: Number(selectedRating),
         ...(reviewComment.trim() ? { comment: reviewComment.trim() } : {}),
       });
       setReviewComment('');
-      setFeedback(
-        `Submitted ${created.rating}/5 review (#${created.review_id}) for Session #${selectedSession.session_id}!`
-      );
+      setRating(null);
+      setSelectedSession((current) => current?.session_id === selectedSession.session_id
+        ? { ...current, my_review: created }
+        : current);
+      setFeedback('Review submitted.');
     } catch (err) {
+      await loadSessionDetail(selectedSession.session_id);
       setError(err.message || 'Could not submit review');
     } finally {
       setSubmittingReview(false);
@@ -222,15 +230,15 @@ export default function SessionsPage() {
     (selectedSession.participants || []).length < (rules?.GROUP_MAX_PARTICIPANTS ?? 10);
 
   const enrolledLearnerIds = new Set(
-    (selectedSession?.participants || []).map((p) => p.learner_user_id)
-  );
-  const enrolledRequestIds = new Set(
-    (selectedSession?.participants || []).map((p) => p.request_id)
+    [
+      ...(selectedSession?.participants || []).map((p) => p.learner_user_id),
+      ...(selectedSession?.cancelled_learner_ids || []),
+    ]
   );
   const candidateAddRequests = acceptedInstructorRequests.filter(
     (r) =>
       r.listing_id === selectedSession?.listing_id &&
-      !enrolledRequestIds.has(r.request_id) &&
+      !r.request_used &&
       !enrolledLearnerIds.has(r.learner_user_id)
   );
 
@@ -310,7 +318,7 @@ export default function SessionsPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid-2" style={{ gridTemplateColumns: '1.15fr 1.35fr', alignItems: 'start' }}>
+        <div className="grid-2 sessions-layout">
           {/* Sessions List */}
           <div className="card">
             <h2 className="card-title">Your Sessions</h2>
@@ -569,9 +577,12 @@ export default function SessionsPage() {
                   </form>
                 )}
 
+                {selectedSession.my_review && (
+                  <p className="subtle">Your review was submitted. Rating: {selectedSession.my_review.rating}.</p>
+                )}
                 {/* Write Review Form for Completed Attended Learners */}
                 {selectedSession.session_status === 'completed' &&
-                  myParticipant?.participation_status === 'attended' && (
+                  myParticipant?.participation_status === 'attended' && !selectedSession.my_review && (
                     <form
                       onSubmit={handleReviewSubmit}
                       style={{
@@ -584,20 +595,19 @@ export default function SessionsPage() {
                       </h3>
                       <div className="grid-2">
                         <div className="form-group">
-                          <label className="form-label">
-                            Rating ({rules?.RATING_MIN ?? 1}–{rules?.RATING_MAX ?? 5}) *
+                          <label className="form-label" htmlFor="session-review-rating">
+                            Rating ({minRating}–{maxRating}) *
                           </label>
-                          <select
+                          <input
+                            id="session-review-rating"
+                            type="number"
                             className="form-control"
-                            value={rating}
-                            onChange={(e) => setRating(Number(e.target.value))}
-                          >
-                            {[5, 4, 3, 2, 1].map((score) => (
-                              <option key={score} value={score}>
-                                {'★'.repeat(score)} ({score} / 5)
-                              </option>
-                            ))}
-                          </select>
+                            min={minRating}
+                            max={maxRating}
+                            value={selectedRating}
+                            onChange={(e) => setRating(e.target.value)}
+                            required
+                          />
                         </div>
                       </div>
                       <div className="form-group">
