@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { computeGroupCharge, formatDateTime } from '../utils/format';
+import Modal from '../components/Modal';
 
 export default function SessionsPage() {
   const { id: routeSessionId } = useParams();
@@ -255,8 +256,7 @@ export default function SessionsPage() {
         <div>
           <h1 className="page-title">Teaching Sessions</h1>
           <p className="page-subtitle">
-            Inspect meeting links, confirm completion to trigger atomic credit transfers, cancel with
-            cutoff transparency, and review completed lessons.
+            Find meeting details, confirm attendance, and review completed lessons.
           </p>
         </div>
         <div className="btn-row">
@@ -269,7 +269,7 @@ export default function SessionsPage() {
         </div>
       </div>
 
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && !cancelModalOpen && <div className="alert alert-error" role="alert">{error}</div>}
       {feedback && <div className="alert alert-success">{feedback}</div>}
 
       <div className="tabs">
@@ -328,18 +328,11 @@ export default function SessionsPage() {
                 const roleLabel =
                   s.instructor_user_id === user?.user_id ? 'Instructor' : 'Learner';
                 return (
-                  <div
+                  <Link
                     key={s.session_id}
-                    onClick={() => navigate(`/sessions/${s.session_id}`)}
-                    style={{
-                      padding: '0.8rem',
-                      borderRadius: 'var(--radius-sm)',
-                      border: active
-                        ? '2px solid var(--primary)'
-                        : '1px solid var(--border)',
-                      background: active ? 'var(--primary-soft)' : 'var(--surface)',
-                      cursor: 'pointer',
-                    }}
+                    to={`/sessions/${s.session_id}`}
+                    aria-current={active ? 'true' : undefined}
+                    className="session-row"
                   >
                     <div
                       style={{
@@ -360,9 +353,9 @@ export default function SessionsPage() {
                     </div>
                     <div style={{ fontWeight: 600, marginBottom: '0.2rem' }}>{s.title}</div>
                     <div className="subtle">
-                      📅 {formatDateTime(s.scheduled_at)} · {s.duration_minutes} min
+                      {formatDateTime(s.scheduled_at)} · {s.duration_minutes} min
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
             </div>
@@ -636,72 +629,60 @@ export default function SessionsPage() {
 
       {/* Cancel Session Modal */}
       {cancelModalOpen && selectedSession && (
-        <div className="modal-backdrop" onClick={() => setCancelModalOpen(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="card-title" style={{ margin: 0 }}>
-                Cancel Session #{selectedSession.session_id}
-              </h2>
+        <Modal title={`Cancel session #${selectedSession.session_id}`} onClose={() => setCancelModalOpen(false)}>
+
+          {error && <div className="alert alert-error" role="alert">{error}</div>}
+
+          <div className={`alert ${isCurrentlyLate ? 'alert-warning' : 'alert-info'}`}>
+            <div>
+              <strong>Cancellation policy</strong>
+            </div>
+            <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.2rem' }}>
+              <li>
+                Free cancellation cutoff: <strong>{cutoffHours} hours</strong> before scheduled
+                start.
+              </li>
+              <li>
+                Late cancellation penalty: <strong>{latePenalty} credits</strong>{' '}
+                {isInstructor
+                  ? 'paid to each enrolled learner.'
+                  : 'transferred to the instructor.'}
+              </li>
+              <li>
+                Current status for this session:{' '}
+                <strong>
+                  {isCurrentlyLate
+                    ? `LATE CANCELLATION (${latePenalty} cr penalty applies)`
+                    : 'FREE CANCELLATION (0 cr penalty)'}
+                </strong>
+              </li>
+            </ul>
+          </div>
+
+          <form onSubmit={handleCancelSubmit}>
+            <div className="form-group">
+              <label className="form-label">Cancellation Reason (Optional)</label>
+              <textarea
+                className="form-control"
+                placeholder="Explain why you need to cancel..."
+                value={cancelReason}
+                onChange={(e) => setCancelReason(e.target.value)}
+              />
+            </div>
+            <div className="btn-row" style={{ justifyContent: 'flex-end' }}>
               <button
                 type="button"
-                className="btn btn-sm btn-secondary"
+                className="btn btn-secondary"
                 onClick={() => setCancelModalOpen(false)}
               >
-                ✕
+                Keep Session
+              </button>
+              <button type="submit" className="btn btn-danger" disabled={cancelling}>
+                {cancelling ? 'Cancelling...' : 'Confirm Cancellation'}
               </button>
             </div>
-
-            <div className={`alert ${isCurrentlyLate ? 'alert-warning' : 'alert-info'}`}>
-              <div>
-                <strong>Platform Cancellation Policy (from /api/rules):</strong>
-              </div>
-              <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.2rem' }}>
-                <li>
-                  Free cancellation cutoff: <strong>{cutoffHours} hours</strong> before scheduled
-                  start.
-                </li>
-                <li>
-                  Late cancellation penalty: <strong>{latePenalty} credits</strong>{' '}
-                  {isInstructor
-                    ? 'paid to each active enrolled learner (in participant ID order).'
-                    : 'transferred to the instructor.'}
-                </li>
-                <li>
-                  Current status for this session:{' '}
-                  <strong>
-                    {isCurrentlyLate
-                      ? `LATE CANCELLATION (${latePenalty} cr penalty applies)`
-                      : 'FREE CANCELLATION (0 cr penalty)'}
-                  </strong>
-                </li>
-              </ul>
-            </div>
-
-            <form onSubmit={handleCancelSubmit}>
-              <div className="form-group">
-                <label className="form-label">Cancellation Reason (Optional)</label>
-                <textarea
-                  className="form-control"
-                  placeholder="Explain why you need to cancel..."
-                  value={cancelReason}
-                  onChange={(e) => setCancelReason(e.target.value)}
-                />
-              </div>
-              <div className="btn-row" style={{ justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setCancelModalOpen(false)}
-                >
-                  Keep Session
-                </button>
-                <button type="submit" className="btn btn-danger" disabled={cancelling}>
-                  {cancelling ? 'Cancelling...' : 'Confirm Cancellation'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+          </form>
+        </Modal>
       )}
     </div>
   );

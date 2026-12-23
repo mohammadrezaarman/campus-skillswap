@@ -17,8 +17,9 @@ import WalletPage from './pages/WalletPage';
 export default function App() {
   return (
     <div>
+      <a className="skip-link btn btn-primary" href="#main-content">Skip to content</a>
       <Navbar />
-      <main className="app-main">
+      <main className="app-main" id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Navigate to="/listings" replace />} />
           <Route path="/login" element={<LoginPage />} />

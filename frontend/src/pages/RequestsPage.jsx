@@ -183,7 +183,7 @@ export default function RequestsPage() {
         <div>
           <h1 className="page-title">Requests &amp; Sessions</h1>
           <p className="page-subtitle">
-            Review lesson requests, schedule 1-on-1 or group sessions, and manage confirmations.
+            Manage requests you sent or received and schedule lessons from accepted requests.
           </p>
         </div>
         <div className="btn-row">

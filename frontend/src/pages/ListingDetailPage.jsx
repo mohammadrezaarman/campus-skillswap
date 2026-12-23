@@ -113,7 +113,7 @@ export default function ListingDetailPage() {
         </Link>
       </div>
 
-      <div className="grid-2" style={{ gridTemplateColumns: '2fr 1fr', alignItems: 'start' }}>
+      <div className="grid-2 listing-detail-layout">
         <div>
           <div className="card">
             <div className="btn-row" style={{ marginBottom: '0.65rem' }}>
@@ -220,8 +220,7 @@ export default function ListingDetailPage() {
                     }}
                   >
                     <strong>
-                      {'★'.repeat(rev.rating)}
-                      {'☆'.repeat(Math.max(0, 5 - rev.rating))} ({rev.rating}/5)
+                      {rev.rating} / {rules?.RATING_MAX ?? 5}
                     </strong>
                     <span className="subtle">{formatDateTime(rev.created_at)}</span>
                   </div>
@@ -358,7 +357,7 @@ export default function ListingDetailPage() {
 
           {/* Admin Listing Removal */}
           {user?.system_role === 'admin' && listing.listing_status !== 'removed' && (
-            <div className="card" style={{ borderColor: '#fecaca' }}>
+            <div className="card" style={{ borderColor: 'var(--red-bg)' }}>
               <h2 className="card-title" style={{ color: 'var(--red)' }}>
                 Admin Moderation
               </h2>

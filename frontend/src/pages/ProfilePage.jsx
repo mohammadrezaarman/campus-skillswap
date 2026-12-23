@@ -45,9 +45,9 @@ export default function ProfilePage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">My Account &amp; Profile</h1>
+          <h1 className="page-title">My profile</h1>
           <p className="page-subtitle">
-            Manage your public name, bio, and inspect your verified institutional affiliations.
+            Edit your public profile and see your university affiliation.
           </p>
         </div>
         <Link to={`/users/${user.user_id}`} className="btn btn-secondary">

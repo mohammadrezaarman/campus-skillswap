@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { formatLabel } from '../utils/format';
@@ -8,125 +8,83 @@ export default function Navbar() {
   const { user, logout, sessionNotice, clearSessionNotice } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const account = useRef(null);
+  const affiliation = user?.affiliations?.find((a) => a.affiliation_status === 'verified')
+    ?? user?.affiliations?.[0];
 
-  const requestsOrSessionsActive =
-    location.pathname.startsWith('/requests') || location.pathname.startsWith('/sessions');
+  useEffect(() => {
+    if (account.current) account.current.open = false;
+  }, [location]);
 
-  const primaryAffiliation =
-    user?.affiliations?.find((a) => a.affiliation_status === 'verified') ||
-    user?.affiliations?.[0] ||
-    null;
+  function closeAccountOnEscape(event) {
+    if (event.key === 'Escape' && account.current.open) {
+      account.current.open = false;
+      account.current.querySelector('summary').focus();
+    }
+  }
 
-  const affiliationLabel = user
-    ? primaryAffiliation
-      ? `${primaryAffiliation.name.replace(' University', '')} · ${formatLabel(
-          primaryAffiliation.membership_type
-        )} · ${formatLabel(primaryAffiliation.affiliation_status)}`
-      : formatLabel(user.verification_status)
-    : '';
+  const initials = user?.full_name.trim().split(/\s+/).slice(0, 2)
+    .map((part) => Array.from(part)[0]).join('').toLocaleUpperCase();
 
   return (
     <>
       <header className="navbar">
         <div className="navbar-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', flexWrap: 'wrap' }}>
-            <Link to="/listings" className="navbar-brand">
-              <span className="brand-mark">CS</span>
-              <span>Campus SkillSwap</span>
-            </Link>
-
-            <nav className="navbar-links">
-              <NavLink
-                to="/listings"
-                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-              >
-                Explore
-              </NavLink>
-
-              {user && (
-                <>
-                  <NavLink
-                    to="/my-listings"
-                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-                  >
-                    My Listings
-                  </NavLink>
-
-                  <Link
-                    to="/requests"
-                    className={`nav-link${requestsOrSessionsActive ? ' active' : ''}`}
-                  >
-                    Requests &amp; Sessions
-                  </Link>
-
-                  <NavLink
-                    to="/wallet"
-                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-                  >
-                    Wallet &amp; Disputes
-                  </NavLink>
-
-                  {user.system_role === 'admin' && (
-                    <NavLink
-                      to="/admin"
-                      className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-                    >
-                      Admin
-                    </NavLink>
-                  )}
-                </>
-              )}
-            </nav>
-          </div>
-
+          <Link to="/listings" className="navbar-brand">
+            <span className="brand-mark" aria-hidden="true">⇄</span>
+            Campus SkillSwap
+          </Link>
+          <nav className={`navbar-links${user ? ' member-links' : ''}`} aria-label="Main navigation">
+            <NavLink to="/listings" className="nav-link">Explore</NavLink>
+            {user && (
+              <>
+                <NavLink to="/my-listings" className="nav-link">My listings</NavLink>
+                <NavLink to="/requests" className="nav-link">Requests</NavLink>
+                <NavLink to="/sessions" className="nav-link">Sessions</NavLink>
+                <NavLink to="/wallet" className="nav-link">Wallet</NavLink>
+                {user.system_role === 'admin' && (
+                  <NavLink to="/admin" className="nav-link">Admin</NavLink>
+                )}
+              </>
+            )}
+          </nav>
           <div className="navbar-right">
             {user ? (
               <>
                 <Link to="/wallet" className="credit-pill" title="Current time-credit balance">
-                  <span>⏱</span>
-                  <span>{user.balance ?? 0} Credits</span>
+                  {user.balance ?? 0} credits
                 </Link>
-
-                <span
-                  className={`affil-pill ${user.pilot_eligible ? 'verified' : 'pending'}`}
-                  title="University affiliation and verification status"
-                >
-                  {user.pilot_eligible ? '✓ ' : '⏳ '}
-                  {affiliationLabel}
-                </span>
-
                 <NotificationBell />
-
-                <NavLink
-                  to="/profile"
-                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-                >
-                  {user.full_name}
-                </NavLink>
-
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost-light"
-                  onClick={() => {
-                    logout();
-                    navigate('/login');
+                <details className="account-menu" ref={account} onKeyDown={closeAccountOnEscape}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
                   }}
                 >
-                  Sign Out
-                </button>
+                  <summary aria-label="Account menu">{initials}</summary>
+                  <div className="account-panel">
+                    <p><strong>{user.full_name}</strong><br />
+                      <span className="subtle">
+                        {affiliation
+                          ? `${affiliation.name} · ${formatLabel(affiliation.affiliation_status)}`
+                          : formatLabel(user.verification_status)}
+                      </span>
+                    </p>
+                    <div className="btn-row">
+                      <Link to="/profile" className="btn btn-sm btn-secondary">My profile</Link>
+                      <button type="button" className="btn btn-sm btn-secondary" onClick={() => {
+                        logout();
+                        navigate('/login');
+                      }}>
+                        Sign out
+                      </button>
+                    </div>
+                  </div>
+                </details>
               </>
             ) : (
               <>
-                <Link to="/login" className="btn btn-sm btn-ghost-light">
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="btn btn-sm"
-                  style={{ background: '#38bdf8', color: '#0f2557' }}
-                >
-                  Register
-                </Link>
+                <Link to="/login" className="btn btn-sm btn-secondary">Sign in</Link>
+                <Link to="/register" className="btn btn-sm btn-primary">Register</Link>
               </>
             )}
           </div>
@@ -134,11 +92,8 @@ export default function Navbar() {
       </header>
 
       {sessionNotice && (
-        <div className="app-main" style={{ paddingBottom: 0 }}>
-          <div
-            className="alert alert-warning"
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-          >
+        <div className="nav-notice">
+          <div className="alert alert-warning btn-row" role="status">
             <span>{sessionNotice}</span>
             <button type="button" className="btn btn-sm btn-secondary" onClick={clearSessionNotice}>
               Dismiss
@@ -148,11 +103,10 @@ export default function Navbar() {
       )}
 
       {user && !user.pilot_eligible && (
-        <div className="app-main" style={{ paddingBottom: 0 }}>
-          <div className="alert alert-warning" style={{ marginBottom: 0 }}>
-            <strong>Pending Institutional Verification:</strong> Your account is signed in, but
-            member actions (publishing listings, requesting lessons, wallet transfers) require a
-            verified pilot affiliation approved by an administrator.
+        <div className="nav-notice">
+          <div className="alert alert-warning" role="status">
+            <strong>Verification needed.</strong> An administrator must approve your pilot affiliation
+            before you can offer skills, request lessons, or transfer credits.
           </div>
         </div>
       )}
