@@ -329,6 +329,12 @@ pre,
   gap: 1rem;
 }
 
+.sessions-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -344,7 +350,7 @@ pre,
 @media (max-width: 820px) {
   .grid-2,
   .grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

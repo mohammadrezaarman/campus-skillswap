@@ -110,10 +110,13 @@ test('individual settlement, privacy, quota and unique review',async () => {
   await Promise.all([api(path+'/confirm',a,{}),api(path+'/confirm',a,{})]);
   assert.equal(await balance(a),60);
   assert.equal(await balance(teacher),180);
+  assert.equal((await api(path,a)).my_review,null);
   const review = await api(path+'/reviews',a,{ rating:5,comment:'Excellent lesson' },201);
   assert.equal(review.comment,'Excellent lesson');
   assert.equal(review.rating,5);
   assert.ok(review.review_id && Number.isFinite(Date.parse(review.created_at)));
+  assert.equal((await api(path,a)).my_review.review_id,review.review_id);
+  assert.equal((await api(path,teacher)).my_review,null);
   await api(path+'/reviews',a,{ rating:4 },409);
   const detail = await api('/listings/'+listing);
   assert.equal(detail.remaining_hours,9);
