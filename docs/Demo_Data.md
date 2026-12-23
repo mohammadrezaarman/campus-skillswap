@@ -16,11 +16,17 @@ The command prints a different temporary password for each of the five demo acco
 
 ## Main walkthrough
 
+Open a new blank tab for each account and enter the application URL in each one.
+Each tab keeps its own login through reloads. A duplicated tab may copy its
+original session, so check the account menu before performing an action.
+Sign out in each tab when finished. After upgrading from shared login storage,
+sign in again.
+
 1. Open **Explore** as a guest. The six public listings appear. Select **Music** and **Online** for an empty result, then clear the filters.
 2. Sign in as **Ayşe** (`ayse@campus-skillswap.test`). **Requests** has one pending incoming request, #18 from Selin for **Python Fundamentals for Engineers**. Accept it, select it in the scheduling form, and schedule a 60-minute individual session.
 3. Confirm completion as the instructor and as **Selin** (`selin@campus-skillswap.test`). The development instance supports immediate confirmation for rehearsal. The payment transfers 60 credits. Ayşe goes from **240 to 300** and Selin from **90 to 30**.
 4. As Selin, submit a review. Reload the session to verify the review is saved, then show the corresponding payment in **Wallet**.
-5. As the **administrator** (`admin@campus-skillswap.test`), open **SQL Query Logs**. The log starts empty before the API receives traffic. Filter by user #2 or #10 to find the request and review calls from the walkthrough.
+5. As the **administrator** (`admin@campus-skillswap.test`), open **SQL Query Logs**. The log starts empty before the API receives traffic. Select **Procedure calls only** and click **Apply / Refresh**. Look for `CALL respond_to_request` and `CALL submit_review`. Filter further by user #2 or #10 to isolate one actor. **Clear** restores all statements. Times use the browser’s local time zone. Hover over a timestamp to see the UTC value.
 
 ## Optional scenes
 

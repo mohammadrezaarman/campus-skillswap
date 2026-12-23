@@ -230,6 +230,7 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     const { admin,a } = context();
     const user = await member();
     const path = '/admin/users/'+user.user_id;
+    await api('/admin/users/'+admin.user_id+'/suspend',admin,reason,409);
     await api(path+'/suspend',admin,reason);
     for (const [actor,code] of [[null,401],[a,403],[user,403]]) {
       for (const target of ['/categories','/admin/affiliations/1/verify','/admin/users/1/suspend',
@@ -452,7 +453,9 @@ module.exports = function edges({ api, pool, member, registration, balance, reas
     const id = await listing();
     const usedRequest = await request(id,a);
     const requests = () => api('/requests?role=instructor&status=accepted',teacher);
-    assert.equal((await requests()).find(r => r.request_id === usedRequest).request_used,false);
+    const accepted = (await requests()).find(r => r.request_id === usedRequest);
+    assert.equal(accepted.request_used,false);
+    assert.equal(accepted.session_duration_minutes,defaults.session_duration_minutes);
     const s = await api('/sessions',teacher,session(id,[usedRequest]),201);
     await api('/sessions/'+s.session_id+'/cancel',teacher,reason);
     assert.equal((await requests()).find(r => r.request_id === usedRequest).request_used,true);

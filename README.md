@@ -38,7 +38,7 @@ Start [Docker Desktop](https://www.docker.com/products/docker-desktop/) and run 
 
 For a new checkout, copy [.env.example](.env.example) to `.env` with `Copy-Item .env.example .env` (PowerShell) or `cp .env.example .env` (macOS/Linux). Keep an existing `.env` and its database settings. Never commit secrets.
 
-- Set `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` before first startup. `POSTGRES_PORT` controls the host port.
+- Set `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` before first startup. Use a new private password. PostgreSQL and Adminer are published on the local machine only. `POSTGRES_PORT` controls the PostgreSQL host port.
 - Keep `BIND_HOST=127.0.0.1` in the root `.env` for local-only backend access. This is the default when omitted.
 - Compose defaults to development. Set a private `JWT_SECRET` to keep tokens valid across restarts. Without it, development generates a new key on startup. Production requires a secret. `JWT_EXPIRES_IN` defaults to seven days. Set `CORS_ORIGIN` to the React app's exact origin to restrict development access.
 - The remaining keys configure verification, credits, referrals, group pricing, cancellations, ratings and quotas. See [backend settings and API examples](backend/README.md). Domain-based auto-verification is for demos only.
@@ -58,7 +58,7 @@ docker compose up -d --build
 
 PostgreSQL runs `db/init/` only on an empty data directory. Preserve existing volumes. If an older database lacks `query_log`, review [the logging schema](db/init/03_query_log.sql) before applying it separately.
 
-Use `docker compose ps` to check service status. Adminer is at [localhost:8080](http://localhost:8080) with PostgreSQL server `db`. To update only the backend with an existing healthy database, use `docker compose up -d --build --no-deps backend`. This can download dependencies and briefly interrupt API access.
+Use `docker compose ps` to check service status. Adminer is at [127.0.0.1:8080](http://127.0.0.1:8080) with PostgreSQL server `db`. To update only the backend with an existing healthy database, use `docker compose up -d --build --no-deps backend`. This can download dependencies and briefly interrupt API access.
 
 ## Backend API
 

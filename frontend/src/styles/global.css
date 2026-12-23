@@ -843,6 +843,15 @@ textarea.form-control {
   margin-bottom: 1rem;
 }
 
+.log-calls-only {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
 .grid-2 > .card + .card, .grid-3 > .card + .card { margin-top: 0; }
 
 @media (max-width: 820px) {

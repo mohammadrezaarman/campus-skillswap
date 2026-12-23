@@ -133,6 +133,15 @@ test('ratings view matches public profile and both procedure calls are audited',
   const saved = rows.find(r => r.user_id === a.user_id && r.sql_text.startsWith('CALL submit_review'));
   assert.equal(JSON.parse(saved.params)[3],'[REDACTED]');
   assert.ok(rows.every(r => r.executed_at instanceof Date));
+  const path = '/admin/query-logs?calls_only=true';
+  const calls = await api(path,admin);
+  assert.ok(calls.some(r => r.sql_text.startsWith('CALL respond_to_request')));
+  assert.ok(calls.every(r => r.sql_text.startsWith('CALL ')));
+  const reviews = await api(path+'&success=true&user_id='+a.user_id,admin);
+  assert.ok(reviews.some(r => r.sql_text === saved.sql_text));
+  assert.ok(reviews.every(r => r.user_id === a.user_id && r.success && r.sql_text.startsWith('CALL ')));
+  await api('/admin/query-logs?calls_only=invalid',admin,undefined,400);
+  await api(path,teacher,undefined,403);
 });
 
 test('group roster and three discounted transfers',async () => {

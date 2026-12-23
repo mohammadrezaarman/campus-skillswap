@@ -171,7 +171,7 @@ export default function RequestsPage() {
     }
   }
 
-  const previewDuration = Number(durationMinutes) || 60;
+  const previewDuration = Number(durationMinutes) || requestsForSelectedListing[0]?.session_duration_minutes;
   const previewLearnerCost =
     sessionType === 'group'
       ? computeGroupCharge(previewDuration, Math.max(2, selectedRequestIds.length), rules)
@@ -444,13 +444,13 @@ export default function RequestsPage() {
                     gap: '0.75rem',
                   }}
                 >
-                  <span className="subtle">
+                  {previewDuration && <span className="subtle">
                     Estimated settlement on completion:{' '}
                     <strong>{previewLearnerCost} cr</strong> per learner
                     {sessionType === 'group' && selectedRequestIds.length >= 2
                       ? ` (${previewLearnerCost * selectedRequestIds.length} cr total to instructor)`
                       : ''}
-                  </span>
+                  </span>}
                   <button
                     type="submit"
                     className="btn btn-primary"

@@ -37,7 +37,7 @@ router.get('/disputes',route('user',({ uid,admin }) => rows(db,
 function moderate(action,fn) {
   return route('admin',({ uid,id,b }) => db.withTransaction(async tx => {
     const reason = str(b.reason);
-    const result = await fn(tx,id,b);
+    const result = await fn(tx,id,b,uid);
     await tx.query(`INSERT INTO admin_action(admin_user_id,target_user_id,target_listing_id,target_dispute_id,
       action_type,reason,action_at) VALUES($1,$2,$3,$4,$5,$6,NOW())`,
     [uid,result.user_id,result.listing_id,result.dispute_id,action,reason]);
@@ -66,7 +66,8 @@ router.post('/admin/affiliations/:id/verify',moderate('verify_affiliation',async
   return verified;
 }));
 for (const [action,status,previous] of [['suspend','suspended','active'],['unsuspend','active','suspended']]) {
-  router.post('/admin/users/:id/'+action,moderate(action+'_user',async (tx,id) => {
+  router.post('/admin/users/:id/'+action,moderate(action+'_user',async (tx,id,b,uid) => {
+    check(id !== uid,409,'Cannot change your own account status');
     const user = await one(tx,'SELECT account_status FROM user_account WHERE user_id=$1 FOR NO KEY UPDATE',[id]);
     check(user.account_status === previous,409,'Invalid account transition');
     return one(tx,'UPDATE user_account SET account_status=$2 WHERE user_id=$1 RETURNING user_id,account_status',[id,status]);
@@ -99,6 +100,8 @@ router.get('/admin/actions',route('admin',({ q }) => rows(db,`
 
 router.get('/admin/query-logs',route('admin',({ q }) => rows(db,`SELECT * FROM query_log
   WHERE ($1::int IS NULL OR user_id=$1) AND ($2::boolean IS NULL OR success=$2)
-  ORDER BY log_id DESC LIMIT $3 OFFSET $4`,
-[q.user_id == null ? null : int(q.user_id),q.success == null ? null : choice(q.success,'true false'),...page(q)])));
+    AND (NOT $3::boolean OR sql_text LIKE 'CALL %')
+  ORDER BY log_id DESC LIMIT $4 OFFSET $5`,
+[q.user_id == null ? null : int(q.user_id),q.success == null ? null : choice(q.success,'true false'),
+  choice(q.calls_only ?? 'false','true false'),...page(q)])));
 module.exports = router;
