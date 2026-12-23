@@ -2,6 +2,12 @@
 
 [04_phase3.sql](../db/init/04_phase3.sql) adds three triggers, three reporting views, three cascading foreign keys and two stored procedures. [03_phase3_tests.sql](../db/queries/03_phase3_tests.sql) verifies these objects with isolated test data.
 
+## Database design
+
+The [conceptual ER diagram](ER%20Diagram/ER%20Diagram.svg) shows the 15 business entities and their relationships. A learning request can lead to at most one session enrollment. The [logical schema](Schema/Schema.svg) adds the technical `query_log` table and shows the 29 foreign keys and six unique constraints enforced by PostgreSQL. The log may have no associated user, and deleting a referenced user sets the log's user ID to null while preserving the entry.
+
+The logical crow's-foot markers reflect foreign key nullability and uniqueness. Some conceptual minimums, such as requiring participants when scheduling a session, are enforced by the application. The broader rules for triggers and procedures appear below.
+
 ## Setup
 
 For an empty PostgreSQL 16 database, the Compose entrypoint applies the files in `db/init` in order. The first three files still create the domain schema, sample data and query log. The fourth file adds the database objects and replaces three foreign keys in a single transaction. The fifth file adds enrollment uniqueness and category cycle checks.
