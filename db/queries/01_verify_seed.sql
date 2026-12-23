@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Campus SkillSwap | CME 3401 | Seed Verification & Reporting Queries
 -- Verifies:
---   1. Core schema structure (15 domain tables, 15 PKs, 28 FKs, 4 UNIQUEs, 12 CHECKs)
+--   1. Core schema structure (15 domain tables, 15 PKs, 28 FKs, 6 UNIQUEs, 12 CHECKs)
 --   2. Row counts across all 15 domain tables
 --   3. 100% mathematical wallet balance reconciliation (diff = 0 for every user)
 --   4. Cross-table business invariants (0 violations)

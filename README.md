@@ -10,7 +10,7 @@ Term project for **CME 3401 Database Management Systems** (Fall 2026).
 | --- | --- |
 | ER model (15 entities, 28 relationships) | [Diagram](docs/ER%20Diagram/ER%20Diagram.svg) · [Draw.io source](docs/ER%20Diagram/ER%20Diagram.drawio) |
 | Relational schema for PostgreSQL 16 (16 tables, 29 foreign keys) | [Diagram](docs/Schema/Schema.svg) · [Draw.io source](docs/Schema/Schema.drawio) |
-| SQL scripts, indexes, seed data | Done |
+| SQL scripts, indexes, seed data | [Demo data and walkthrough](docs/Demo_Data.md) |
 | [Phase III database](docs/Phase_3_Database.md) | Setup, tests and examples for 3 triggers, 3 views, 3 cascading foreign keys and 2 procedures |
 | Docker Compose (PostgreSQL + Adminer + backend) | Done |
 | SQL query logging (`query_log` table) | Done |

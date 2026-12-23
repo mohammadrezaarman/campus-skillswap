@@ -45,7 +45,7 @@ try {
     if ($LASTEXITCODE -eq 0) { break }
   }
   if ($LASTEXITCODE -ne 0) { throw 'Test database unavailable' }
-  docker exec $database psql -U tester -d skillswap_test -v ON_ERROR_STOP=1 -f /checks/01_verify_seed.sql -f /checks/02_negative_tests.sql -f /checks/03_phase3_tests.sql
+  docker exec $database psql -U tester -d skillswap_test -v ON_ERROR_STOP=1 -f /checks/01_verify_seed.sql -f /checks/02_negative_tests.sql -f /checks/03_phase3_tests.sql -f /checks/04_demo_seed_tests.sql
   if ($LASTEXITCODE -ne 0) { throw 'SQL checks failed' }
   $pilotEnv = @()
   if ($ExpandedPilot) { $pilotEnv = @('-e','PILOT_ELIGIBLE_INSTITUTION_IDS=1,2') }
