@@ -38,12 +38,13 @@ docker compose up -d --build --no-deps backend
 | `trg_participant_request` | Before inserting an enrollment or changing its request, session or learner | Reject a pending request, a request from a different learner or listing, and an instructor enrolling in their own lesson. |
 | `trg_review_attendance` | Before inserting or updating a review | Only an attended participation in a completed session is eligible. The existing unique constraint allows one review per participant. |
 | `trg_credit_context` | Before inserting a credit entry or changing its type, parties or context | Check source and context for all five credit types. A lesson payment must link an attendee's account to the instructor's account for that lesson. |
+| `trg_category_ancestry` | After inserting a category or updating its parent | Reject a cycle in the ancestor chain. Migration 05 adds this check. |
 
 The credit service locks wallets, inserts transactions and updates balances. The trigger only validates the ledger entry. It can see attendance before the session changes from scheduled to completed because settlement takes place inside the same transaction.
 
 ## 4.3 Views
 
-Use these examples with the original development seed. The automated tests create independent data so later changes to example rows do not invalidate their expectations.
+Use these examples with the fresh demo seed. The automated tests create independent data so later changes to example rows do not invalidate their expectations.
 
 ```sql
 SELECT instructor_id, review_count, avg_rating
@@ -56,17 +57,17 @@ SELECT attended_learners, total_credits_transferred, reviews_submitted
 FROM v_completed_sessions WHERE session_id = 4;
 ```
 
-| View | Result with the original seed | Interpretation |
+| View | Result with the fresh demo seed | Interpretation |
 | --- | --- | --- |
 | `v_instructor_ratings` | 2 reviews, average 4.50 | The public profile reads the rating via this view. A teacher without ratings has a null average. |
-| `v_category_tree` | Depth 3, Design > UI/UX Design > Figma Prototyping, 0 active listings | Counts refer to listings directly assigned to the category. The recursion starts at root categories. |
+| `v_category_tree` | Depth 3, Design > UI/UX Design > Figma Prototyping, 1 active listing | Counts refer to listings directly assigned to the category. The recursion starts at root categories. |
 | `v_completed_sessions` | 3 learners, 135 credits, 2 reviews | Sum lesson payments once per session before joining learners and reviews. Each learner pays 45 credits. |
 
 The reporting views include administrative data such as inactive listings. Public listing visibility and pilot restrictions remain in Express. The seed verification script reads all three views.
 
 ## 4.4 Data operations
 
-The request workflow reads the relevant records and updates a pending request. A completed lesson permits an eligible learner to insert a review. The examples below exercise these three kinds of operation. For the final report, capture the results using the final dataset.
+The request workflow reads the relevant records and updates a pending request. A completed lesson permits an eligible learner to insert a review. The examples below exercise these three kinds of operation. Section 4.4 of the [Phase III report](Phase_3_Report.pdf) also shows a rollback-only example covering all four CRUD operations.
 
 ## 4.5 Cascading key updates
 
@@ -98,7 +99,7 @@ ROLLBACK;
 ```
 
 - Request 18 goes from pending to accepted. The listing owner can accept or reject a pending request. The learner can withdraw it. Row locks serialize concurrent decisions.
-- Session 4 goes from two to three reviews. User 6 attended and has no review on the original seed. The procedure identifies the participant and validates the rating. The default range is 1 through 5. The API passes the active configuration.
+- Session 4 goes from two to three reviews. User 6 attended and has no review on the fresh demo seed. The procedure identifies the participant and validates the rating. The default range is 1 through 5. The API passes the active configuration.
 - The API authenticates each actor and enforces pilot membership. A direct call from a database administrator supplies the actor ID explicitly. Database access must remain restricted to trusted services and operators.
 - The application logs each parameterized `CALL` and its timestamp through the normal database wrapper. Internal trigger statements and manual SQL from the database console do not pass through that wrapper.
 
