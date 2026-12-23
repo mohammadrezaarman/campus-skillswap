@@ -77,6 +77,8 @@ cd frontend && npm install && npm run dev
 
 Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**. Vite proxies `/api` requests directly to `http://127.0.0.1:4000` with zero CORS configuration required. To build static production assets into `frontend/dist/`, run `npm run build` inside `frontend/`.
 
+The Campus interface uses locally served Manrope and DM Serif Display fonts under their included Open Font Licenses. The decorative graduation photo is from [Unsplash](https://images.unsplash.com/photo-1541339907198-e08756dedf3f).
+
 ## Isolated backend tests
 
 With PowerShell, a local `postgres:16-alpine` image and a local backend image containing matching dependencies, run the following. Replace the image tag with yours if needed.

@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { formatDateTime, formatLabel } from '../utils/format';
+import Modal from '../components/Modal';
 
 export default function AdminPage() {
   const { user, refreshMe } = useAuth();
@@ -122,10 +123,9 @@ export default function AdminPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Platform Administration &amp; SQL Audit Trail</h1>
+          <h1 className="page-title">Administration</h1>
           <p className="page-subtitle">
-            Verify institutional memberships, manage accounts, adjudicate credit disputes, and
-            inspect real-time SQL statements logged in PostgreSQL <code>query_log</code>.
+            Verify affiliations, manage accounts and disputes, and review the SQL query log.
           </p>
         </div>
         <button
@@ -138,7 +138,7 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && !actionModal && <div className="alert alert-error" role="alert">{error}</div>}
       {feedback && <div className="alert alert-success">{feedback}</div>}
 
       <div className="tabs">
@@ -473,8 +473,7 @@ export default function AdminPage() {
                 Live SQL Query Audit Log (<code>query_log</code>)
               </h2>
               <div className="subtle">
-                Every SQL query executed through <code>backend/src/db.js</code> is recorded with
-                parameter redaction and execution duration.
+                Review SQL statements, execution times, and outcomes. Sensitive parameters are redacted.
               </div>
             </div>
           </div>
@@ -485,16 +484,10 @@ export default function AdminPage() {
               setLogOffset(0);
               loadTabData('query-logs', 0);
             }}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr 1fr auto',
-              gap: '0.65rem',
-              alignItems: 'end',
-              marginBottom: '1rem',
-            }}
+            className="admin-log-filters"
           >
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label className="form-label">Filter by User ID</label>
+              <label className="form-label">User ID</label>
               <input
                 type="number"
                 min={1}
@@ -643,88 +636,76 @@ export default function AdminPage() {
 
       {/* Moderation Confirmation Modal */}
       {actionModal && (
-        <div className="modal-backdrop" onClick={() => setActionModal(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="card-title" style={{ margin: 0 }}>
-                {actionModal.title}
-              </h2>
-              <button
-                type="button"
-                className="btn btn-sm btn-secondary"
-                onClick={() => setActionModal(null)}
-              >
-                ✕
-              </button>
+        <Modal title={actionModal.title} onClose={() => setActionModal(null)}>
+
+          {error && <div className="alert alert-error" role="alert">{error}</div>}
+
+          <form onSubmit={handleConfirmModeration}>
+            {actionModal.kind === 'resolve_dispute' && (
+              <>
+                <div className="form-group">
+                  <label className="form-label">Resolution Outcome *</label>
+                  <select
+                    className="form-control"
+                    value={resolveStatus}
+                    onChange={(e) => setResolveStatus(e.target.value)}
+                  >
+                    <option value="resolved">Resolved (Upheld)</option>
+                    <option value="dismissed">Dismissed (No Adjustment)</option>
+                  </select>
+                </div>
+
+                {resolveStatus === 'resolved' && (
+                  <div className="form-group">
+                    <label className="form-label">
+                      Optional Credit Adjustment to Opener (User #{actionModal.openerId})
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      step={1}
+                      className="form-control"
+                      placeholder="Leave blank for 0 adjustment, or enter positive credits (e.g., 15)"
+                      value={adjustmentAmount}
+                      onChange={(e) => setAdjustmentAmount(e.target.value)}
+                    />
+                    <div className="help-text">
+                      Creates an atomic <code>ADMIN_ADJUSTMENT</code> credit transaction to the
+                      dispute opener&apos;s wallet.
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+            <div className="form-group">
+              <label className="form-label">Audit Reason (recorded in admin_action) *</label>
+              <textarea
+                className="form-control"
+                value={reasonInput}
+                onChange={(e) => setReasonInput(e.target.value)}
+                required
+              />
             </div>
 
-            <form onSubmit={handleConfirmModeration}>
-              {actionModal.kind === 'resolve_dispute' && (
-                <>
-                  <div className="form-group">
-                    <label className="form-label">Resolution Outcome *</label>
-                    <select
-                      className="form-control"
-                      value={resolveStatus}
-                      onChange={(e) => setResolveStatus(e.target.value)}
-                    >
-                      <option value="resolved">Resolved (Upheld)</option>
-                      <option value="dismissed">Dismissed (No Adjustment)</option>
-                    </select>
-                  </div>
-
-                  {resolveStatus === 'resolved' && (
-                    <div className="form-group">
-                      <label className="form-label">
-                        Optional Credit Adjustment to Opener (User #{actionModal.openerId})
-                      </label>
-                      <input
-                        type="number"
-                        min={1}
-                        step={1}
-                        className="form-control"
-                        placeholder="Leave blank for 0 adjustment, or enter positive credits (e.g., 15)"
-                        value={adjustmentAmount}
-                        onChange={(e) => setAdjustmentAmount(e.target.value)}
-                      />
-                      <div className="help-text">
-                        Creates an atomic <code>ADMIN_ADJUSTMENT</code> credit transaction to the
-                        dispute opener&apos;s wallet.
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
-
-              <div className="form-group">
-                <label className="form-label">Audit Reason (recorded in admin_action) *</label>
-                <textarea
-                  className="form-control"
-                  value={reasonInput}
-                  onChange={(e) => setReasonInput(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="btn-row" style={{ justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setActionModal(null)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={submittingAction || !reasonInput.trim()}
-                >
-                  {submittingAction ? 'Applying...' : 'Confirm Action'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+            <div className="btn-row" style={{ justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setActionModal(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={submittingAction || !reasonInput.trim()}
+              >
+                {submittingAction ? 'Applying...' : 'Confirm Action'}
+              </button>
+            </div>
+          </form>
+        </Modal>
       )}
     </div>
   );

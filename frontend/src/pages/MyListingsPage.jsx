@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import ListingFormModal from '../components/ListingFormModal';
 import StatusBadge from '../components/StatusBadge';
@@ -19,6 +19,16 @@ export default function MyListingsPage() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingListing, setEditingListing] = useState(null);
+  const [params, setParams] = useSearchParams();
+
+  useEffect(() => {
+    if (!user?.pilot_eligible || params.get('create') !== '1') return;
+    setEditingListing(null);
+    setModalOpen(true);
+    const next = new URLSearchParams(params);
+    next.delete('create');
+    setParams(next, { replace: true });
+  }, [params, setParams, user?.pilot_eligible]);
 
   const loadMyListings = useCallback(async () => {
     if (!user) return;
@@ -88,8 +98,7 @@ export default function MyListingsPage() {
         <div>
           <h1 className="page-title">My Teaching Listings</h1>
           <p className="page-subtitle">
-            Create reusable skill offers, adjust session/hour capacities, and control publication
-            state.
+            Publish a skill, edit the lesson details, or pause a listing.
           </p>
         </div>
         <button

@@ -122,9 +122,9 @@ export default function WalletPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Time-Credit Wallet, Referrals &amp; Disputes</h1>
+          <h1 className="page-title">Time-credit wallet</h1>
           <p className="page-subtitle">
-            Reconciled credit ledger where every balance equals incoming minus outgoing transactions.
+            Track your credits, referral rewards, and disputes.
           </p>
         </div>
       </div>

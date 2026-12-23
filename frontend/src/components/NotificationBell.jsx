@@ -65,14 +65,16 @@ export default function NotificationBell() {
         type="button"
         className="notif-btn"
         aria-label="Pending incoming requests"
+        aria-expanded={open}
         title="Pending incoming lesson requests"
         onClick={() => {
           const next = !open;
           setOpen(next);
           if (next) fetchNotifications();
         }}
+        onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}
       >
-        <span aria-hidden="true">🔔</span>
+        <span className="bell-icon" aria-hidden="true" />
         {count > 0 && <span className="notif-count">{count > 99 ? '99+' : count}</span>}
       </button>
 
