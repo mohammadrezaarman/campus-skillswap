@@ -23,7 +23,7 @@ runner never pulls images or starts the Compose stack.
 
 Each invocation renders Compose with .env.example, checks backend variables,
 then creates a private network namespace with loopback only and a
-temporary PostgreSQL data directory in RAM. It runs all three SQL scripts in `db/queries/` and
+temporary PostgreSQL data directory in RAM. It runs all four SQL scripts in `db/queries/` and
 `npm test` against that instance. The suite starts Express on an ephemeral port
 and promotes a freshly registered test account. Seed passwords are unchanged.
 The runner stops only its own temporary database. Direct tests reject the
@@ -92,7 +92,8 @@ tests `1,2` in a disposable container without changing local settings.
 - GET /admin/actions returns the moderation history to administrators, ordered
   by action_at and action_id descending. Each item includes the actor ID,
   target IDs, action type, reason and timestamp. GET /admin/query-logs is
-  the separate SQL audit trail.
+  the separate SQL audit trail. Use `calls_only=true` to select procedure calls
+  before pagination. This works with `user_id` and `success` filters.
 - Admin-only GET /admin/users and GET /admin/affiliations return IDs, names
   and workflow fields in descending ID order. Neither returns email or password hashes.
 - Listings, notifications, wallet transactions, admin directories and both admin histories accept

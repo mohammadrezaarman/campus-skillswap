@@ -1,10 +1,16 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { formatDateTime, formatLabel } from '../utils/format';
 import Modal from '../components/Modal';
+
+const logTime = new Intl.DateTimeFormat(undefined, {
+  year: 'numeric', month: 'short', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3,
+});
+const defaultLogFilters = { userId: '', success: '', callsOnly: false, limit: 50 };
 
 export default function AdminPage() {
   const { user, refreshMe } = useAuth();
@@ -17,9 +23,9 @@ export default function AdminPage() {
   const [queryLogs, setQueryLogs] = useState([]);
 
   // Query log filters
-  const [logUserId, setLogUserId] = useState('');
-  const [logSuccess, setLogSuccess] = useState('');
-  const [logLimit, setLogLimit] = useState(50);
+  const [filters, setFilters] = useState(defaultLogFilters);
+  const logLimit = filters.limit;
+  const latestLoad = useRef(0);
   const [logOffset, setLogOffset] = useState(0);
 
   const [loading, setLoading] = useState(false);
@@ -34,7 +40,8 @@ export default function AdminPage() {
   const [submittingAction, setSubmittingAction] = useState(false);
 
   const loadTabData = useCallback(
-    async (tab = activeTab, customLogOffset = logOffset) => {
+    async (tab = activeTab, customLogOffset = logOffset, logFilters = filters) => {
+      const requestId = ++latestLoad.current;
       setLoading(true);
       setError('');
       try {
@@ -47,22 +54,25 @@ export default function AdminPage() {
         } else if (tab === 'actions') {
           setActions((await api.adminGetActions({ limit: 100, offset: 0 })) || []);
         } else if (tab === 'query-logs') {
-          setQueryLogs(
-            (await api.adminGetQueryLogs({
-              user_id: logUserId.trim(),
-              success: logSuccess,
-              limit: logLimit,
-              offset: customLogOffset,
-            })) || []
-          );
+          const rows = await api.adminGetQueryLogs({
+            user_id: logFilters.userId.trim(),
+            success: logFilters.success,
+            calls_only: logFilters.callsOnly || undefined,
+            limit: logFilters.limit,
+            offset: customLogOffset,
+          });
+          if (requestId === latestLoad.current) setQueryLogs(rows || []);
         }
       } catch (err) {
-        setError(err.message || 'Failed to load admin data');
+        if (requestId === latestLoad.current) {
+          if (tab === 'query-logs') setQueryLogs([]);
+          setError(err.message || 'Failed to load admin data');
+        }
       } finally {
-        setLoading(false);
+        if (requestId === latestLoad.current) setLoading(false);
       }
     },
-    [activeTab, logUserId, logSuccess, logLimit, logOffset]
+    [activeTab, filters, logOffset]
   );
 
   useEffect(() => {
@@ -487,23 +497,25 @@ export default function AdminPage() {
             className="admin-log-filters"
           >
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label className="form-label">User ID</label>
+              <label className="form-label" htmlFor="logs-userId">User ID</label>
               <input
                 type="number"
                 min={1}
                 className="form-control"
                 placeholder="All users (e.g., 1, 2)"
-                value={logUserId}
-                onChange={(e) => setLogUserId(e.target.value)}
+                id="logs-userId"
+                value={filters.userId}
+                onChange={(e) => setFilters({ ...filters, userId: e.target.value })}
               />
             </div>
 
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label className="form-label">Execution Outcome</label>
+              <label className="form-label" htmlFor="logs-success">Execution Outcome</label>
               <select
                 className="form-control"
-                value={logSuccess}
-                onChange={(e) => setLogSuccess(e.target.value)}
+                id="logs-success"
+                value={filters.success}
+                onChange={(e) => setFilters({ ...filters, success: e.target.value })}
               >
                 <option value="">All (Success &amp; Failed)</option>
                 <option value="true">Succeeded (true)</option>
@@ -512,11 +524,12 @@ export default function AdminPage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label className="form-label">Rows per Page</label>
+              <label className="form-label" htmlFor="logs-limit">Rows per Page</label>
               <select
                 className="form-control"
-                value={logLimit}
-                onChange={(e) => setLogLimit(Number(e.target.value))}
+                id="logs-limit"
+                value={filters.limit}
+                onChange={(e) => setFilters({ ...filters, limit: Number(e.target.value) })}
               >
                 <option value={25}>25 rows</option>
                 <option value={50}>50 rows</option>
@@ -532,15 +545,22 @@ export default function AdminPage() {
                 type="button"
                 className="btn btn-secondary"
                 onClick={() => {
-                  setLogUserId('');
-                  setLogSuccess('');
+                  setFilters(defaultLogFilters);
                   setLogOffset(0);
-                  setTimeout(() => loadTabData('query-logs', 0), 0);
+                  loadTabData('query-logs', 0, defaultLogFilters);
                 }}
               >
                 Clear
               </button>
             </div>
+            <label className="log-calls-only">
+              <input
+                type="checkbox"
+                checked={filters.callsOnly}
+                onChange={(e) => setFilters({ ...filters, callsOnly: e.target.checked })}
+              />
+              Procedure calls only
+            </label>
           </form>
 
           {loading ? (
@@ -560,7 +580,7 @@ export default function AdminPage() {
                       <th>Duration</th>
                       <th>Rows</th>
                       <th>Status</th>
-                      <th>Executed At</th>
+                      <th>Executed At (Local)</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -590,7 +610,7 @@ export default function AdminPage() {
                             label={log.success ? 'OK' : log.error_message || 'ERR'}
                           />
                         </td>
-                        <td className="subtle">{formatDateTime(log.executed_at)}</td>
+                        <td className="subtle"><time dateTime={log.executed_at} title={log.executed_at}>{logTime.format(new Date(log.executed_at))}</time></td>
                       </tr>
                     ))}
                   </tbody>

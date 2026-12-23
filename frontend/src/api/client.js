@@ -1,5 +1,9 @@
 const TOKEN_KEY = 'skillswap_token';
 
+// Each tab keeps its own account through reloads. Retire the shared token
+// from older builds so a second tab cannot silently switch the first user.
+localStorage.removeItem(TOKEN_KEY);
+
 export class ApiError extends Error {
   constructor(message, status, payload = null) {
     super(message);
@@ -10,14 +14,14 @@ export class ApiError extends Error {
 }
 
 export function getStoredToken() {
-  return localStorage.getItem(TOKEN_KEY);
+  return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredToken(token) {
   if (token) {
-    localStorage.setItem(TOKEN_KEY, token);
+    sessionStorage.setItem(TOKEN_KEY, token);
   } else {
-    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
   }
 }
 
