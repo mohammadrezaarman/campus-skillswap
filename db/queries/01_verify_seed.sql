@@ -176,20 +176,7 @@ FROM (
 \echo '5A. REPORT: INSTRUCTOR RATING SUMMARY'
 \echo '======================================================================'
 
-SELECT
-    u.user_id AS instructor_id,
-    u.full_name AS instructor_name,
-    u.account_status,
-    COUNT(DISTINCT tl.listing_id) AS total_listings,
-    COUNT(DISTINCT ts.session_id) FILTER (WHERE ts.session_status = 'completed') AS completed_sessions,
-    COUNT(r.review_id) AS review_count,
-    ROUND(AVG(r.rating), 2) AS avg_rating
-FROM user_account u
-JOIN teaching_listing tl        ON tl.instructor_user_id = u.user_id
-LEFT JOIN teaching_session ts   ON ts.listing_id = tl.listing_id
-LEFT JOIN session_participant sp ON sp.session_id = ts.session_id
-LEFT JOIN review r              ON r.participant_id = sp.participant_id
-GROUP BY u.user_id, u.full_name, u.account_status
+SELECT * FROM v_instructor_ratings
 ORDER BY avg_rating DESC NULLS LAST, review_count DESC;
 
 \echo ''
@@ -197,63 +184,13 @@ ORDER BY avg_rating DESC NULLS LAST, review_count DESC;
 \echo '5B. REPORT: RECURSIVE SKILL CATEGORY HIERARCHY'
 \echo '======================================================================'
 
-WITH RECURSIVE category_tree AS (
-    SELECT
-        sc.category_id,
-        sc.parent_category_id,
-        sc.name,
-        1 AS depth,
-        sc.name::TEXT AS full_path
-    FROM skill_category sc
-    WHERE sc.parent_category_id IS NULL
-
-    UNION ALL
-
-    SELECT
-        child.category_id,
-        child.parent_category_id,
-        child.name,
-        ct.depth + 1,
-        ct.full_path || ' > ' || child.name
-    FROM skill_category child
-    JOIN category_tree ct ON ct.category_id = child.parent_category_id
-)
-SELECT
-    ct.category_id,
-    ct.depth,
-    ct.full_path,
-    COUNT(tl.listing_id) AS total_listings,
-    COUNT(tl.listing_id) FILTER (WHERE tl.listing_status = 'active') AS active_listings
-FROM category_tree ct
-LEFT JOIN teaching_listing tl ON tl.category_id = ct.category_id
-GROUP BY ct.category_id, ct.depth, ct.full_path
-ORDER BY ct.full_path;
+SELECT * FROM v_category_tree
+ORDER BY full_path;
 
 \echo ''
 \echo '======================================================================'
 \echo '5C. REPORT: COMPLETED SESSIONS & CREDIT FLOW SUMMARY'
 \echo '======================================================================'
 
-SELECT
-    ts.session_id,
-    ts.session_type,
-    tl.title AS listing_title,
-    inst.full_name AS instructor_name,
-    ts.duration_minutes,
-    COUNT(DISTINCT sp.participant_id) AS attended_learners,
-    COALESCE(tx.total_credits_paid, 0) AS total_credits_transferred,
-    COUNT(DISTINCT r.review_id) AS reviews_submitted
-FROM teaching_session ts
-JOIN teaching_listing tl        ON tl.listing_id = ts.listing_id
-JOIN user_account inst          ON inst.user_id = tl.instructor_user_id
-JOIN session_participant sp     ON sp.session_id = ts.session_id AND sp.participation_status = 'attended'
-LEFT JOIN review r              ON r.participant_id = sp.participant_id
-LEFT JOIN (
-    SELECT session_id, SUM(amount) AS total_credits_paid
-    FROM credit_transaction
-    WHERE transaction_type = 'LESSON_PAYMENT'
-    GROUP BY session_id
-) tx ON tx.session_id = ts.session_id
-WHERE ts.session_status = 'completed'
-GROUP BY ts.session_id, ts.session_type, tl.title, inst.full_name, ts.duration_minutes, tx.total_credits_paid
-ORDER BY ts.session_id;
+SELECT * FROM v_completed_sessions
+ORDER BY session_id;

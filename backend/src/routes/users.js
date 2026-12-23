@@ -86,9 +86,8 @@ router.patch('/users/me',route('user',({ uid,b }) => {
 router.get('/users/:id',route('public',async ({ uid,id,admin }) => {
   const user = await one(db,'SELECT user_id,full_name,bio,email FROM user_account WHERE user_id=$1',[id]);
   if (!admin && uid !== id) delete user.email;
-  const rating = await one(db,`SELECT COUNT(*)::int AS review_count,ROUND(AVG(rating),2) AS average_rating
-    FROM teaching_listing JOIN teaching_session USING(listing_id)
-    JOIN session_participant USING(session_id) JOIN review USING(participant_id) WHERE instructor_user_id=$1`,[id]);
-  return { ...user,...rating,affiliations:await affiliations(id,true) };
+  const [rating] = await rows(db,`SELECT review_count::int,avg_rating AS average_rating
+    FROM v_instructor_ratings WHERE instructor_id=$1`,[id]);
+  return { ...user,review_count:0,average_rating:null,...rating,affiliations:await affiliations(id,true) };
 }));
 module.exports = router;
